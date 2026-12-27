@@ -44,7 +44,7 @@ const D=[
 ['Mini Hospital (Nursing)',[[304,141,322,178]],1,0,'#eeeeee','The label on the map was too small to read. Tell me its name.'],
 ['Suman Building',[[46,296,98,348],[58,286,86,296]],2,0,'#f6f6f2','Heritage building from 1925, at the Emmanuel Street gate. Ground floor: University Clinic, then the Office of Student Affairs facing the CAS office, Socio-Cultural Office and University Enterprise. Second floor: CAS classrooms, Student Republic, The Hillside Echo, The Filamerian, University Chapel and Chaplain\'s Office. The College Canteen is below Suman, beside the HRM Laboratory.'],
 ['Petit Building',[[104,304,149,346]],2,0,'#e8e2d2',G],
-['Masa Building',[[262,282,289,330]],3,1,'#54c4c0','College of Nursing, with the Apollo human simulator. The CN corridor runs through Masa and Brodbeck to Roblee Hall, past the MIS Office and nursing faculty.'],
+['Masa Building',[[262,282,289,330]],2,1,'#54c4c0','College of Nursing, with the Apollo human simulator. Two occupied upper floors (second and third levels) above an open ground level; no enclosed ground-floor rooms. The CN corridor connects Masa and Brodbeck to Roblee Hall, past the MIS Office and nursing faculty.'],
 ['Brodbeck Building',[[262,333,289,356]],3,1,'#54c4c0','College of Nursing. Shares the CN corridor with Masa that leads to Roblee Hall.'],
 ['AVCC',[[293,340,309,357]],1,1,'#e8eef2','Behind Brodbeck. It faces the Guidance Office, three steps down.'],
 ['Roblee Hall',[[281,372,308,478]],2,1,'#f4f4f0','Two floors. The ground floor has the Physics and Chemistry Laboratory, facing the stage of the FCU Gym. Beside it, under the back of the hall, are the CCJE Office and CCJE laboratory rooms. A PWD CR is at its back corner. ROTC and Security offices are also below the hall.'],
@@ -202,7 +202,68 @@ function nursing(p,w,d,stairs){const f=face(p,-Math.PI/2,w/2),L=d,aqua='#54c4c0'
     sign('BRODBECK',5,.8,L/4,7,1.95,f,aqua,'#0f3b3d')}
   else sign('COLLEGE OF NURSING',Math.min(10,L*.6),.9,0,7.4,1.95,f,aqua,'#ffffff');
 }
-function masa(p,w,d){nursing(p,w,d,false)}
+function masa(p,w,d){
+  const aqua='#54c4c0',deep='#2f8f8f',ground=3.6,story=3.6,upperHeight=story*2,top=ground+upperHeight;
+  // The ground level is open: columns support the second- and third-level building volume.
+  const stairZ=-d*.12,stairWidth=4.2,run=8,steps=12;
+  const columnsZ=[-d/2+.45,-d/4,0,d/4,d/2-.45];
+  for(const z of columnsZ){
+    box(.62,ground,.62,aqua,-w/2+.42,ground/2,z,p);
+    if(Math.abs(z-stairZ)>stairWidth/2+.5)box(.62,ground,.62,aqua,w/2-.42,ground/2,z,p);
+  }
+  for(const x of[-w/2+.42,0,w/2-.42])for(const z of[-d/2+.45,d/2-.45])
+    if(!(x>w/2-1&&Math.abs(z-stairZ)<stairWidth/2+.5))box(.62,ground,.62,aqua,x,ground/2,z,p);
+  // Two upper floors only; there is no enclosed ground-floor storey.
+  box(w,upperHeight,d,aqua,0,ground+upperHeight/2,0,p);
+  const front=face(p,-Math.PI/2,w/2),L=d,n=Math.max(2,Math.round(L/6)),bw=L/n;
+  box(L,upperHeight,.22,deep,0,ground+upperHeight/2,.12,front);
+  for(let k=0;k<2;k++){
+    const y=ground+k*story;
+    for(let i=0;i<n;i++){
+      const x=-L/2+bw*(i+.5);
+      box(1.3,2.3,.16,'#1d3438',x-1,y+1.35,.28,front);
+      box(1.8,1.4,.16,'#1d3438',x+1.1,y+1.9,.28,front);
+    }
+    // Open corridor/balcony line on each occupied level.
+    box(L,.32,1.8,aqua,0,y,.92,front);
+    box(L,.16,.18,'#dff6f3',0,y+1.12,1.78,front);
+    box(L,.12,.14,'#dff6f3',0,y+.62,1.78,front);
+    for(let x=-L/2;x<=L/2;x+=.9)box(.14,1.1,.14,'#dff6f3',x,y+.8,1.78,front);
+  }
+  box(L+.4,.5,2.4,aqua,0,top+.2,1,front);
+  sign('COLLEGE OF NURSING',Math.min(10,L*.6),.9,0,top-1.4,1.95,front,aqua,'#ffffff');
+
+  // Driveway-facing second-floor hall landing and entrance.
+  box(1.7,.28,stairWidth+1,aqua,w/2+.8,ground,stairZ,p);
+  box(.16,2.35,1.55,'#20242a',w/2+.12,ground+1.18,stairZ,p);
+  const hallLabel=face(p,Math.PI/2,w/2+.2);
+  sign('SECOND FLOOR HALL',5.8,.72,0,ground+2.65,-stairZ,hallLabel,'#ffffff','#164b60');
+  for(const z of[stairZ-stairWidth/2,stairZ+stairWidth/2]){
+    box(1.3,.12,.12,aqua,w/2+.9,ground+1.0,z,p);
+    box(.12,1.0,.12,aqua,w/2+1.5,ground+.5,z,p);
+  }
+
+  // Exterior stair rises from the driveway to the second-floor hallway.
+  const tread=run/steps,rise=ground/steps,startX=w/2+run;
+  for(let i=0;i<steps;i++){
+    const x=startX-(i+.5)*tread,y=(i+1)*rise;
+    box(tread+.06,.2,stairWidth,'#8fdcd6',x,y-.1,stairZ,p);
+    box(.14,rise,stairWidth,deep,startX-i*tread-.07,y-rise/2,stairZ,p);
+  }
+  const angle=Math.atan2(ground,run);
+  for(const z of[stairZ-stairWidth/2,stairZ+stairWidth/2]){
+    const rail=box(run+.15,.16,.16,aqua,w/2+run/2,ground/2+1.0,z,p);
+    rail.rotation.z=-angle;
+    const midRail=box(run+.15,.10,.10,'#dff6f3',w/2+run/2,ground/2+.48,z,p);
+    midRail.rotation.z=-angle;
+    for(let i=0;i<=6;i++){
+      const t=i/6,x=startX-run*t,y=ground*t;
+      box(.14,1.0,.14,aqua,x,y+.5,z,p);
+    }
+  }
+  // Flat roof cap above the two upper storeys.
+  box(w+.4,.5,d+.4,'#7f9a96',0,top+.25,0,p);
+}
 function brodbeck(p,w,d){nursing(p,w,d,true)}
 function seniorHigh(p,w,d){const F=w/2,blue='#0d47d9',n=10,bw=d/n;
   for(let k=0;k<4;k++){const y=k*3.6;
@@ -383,7 +444,14 @@ gate(-246,-22,'FCU ANNEX CAMPUS');
     q.setAttribute('position',new THREE.Float32BufferAttribute([...a,...e,...d,...a,...d,...b],3));q.computeVertexNormals();scene.add(new THREE.Mesh(q,new THREE.MeshLambertMaterial({color:c,side:THREE.DoubleSide})))};
   slab(42,282,150,349,1.5,.75,'#b9b2a0');
   ramp(150,290,188,318,[1.55,.15],[1.55,.15],'#8d897e');               // Suman level down to the open court
-  ramp(150,320,163,353,[.15,.15],[LOW,LOW],'#8d897e');                     // beside Petit down to the gym
+  ramp(150,320,163,353,[1.55,1.55],[LOW,LOW],'#8d897e');                     // Petit corner ramp rises to the building level
+  // Blue handrails follow the incline on both sides of the Petit corner ramp.
+  {const zTop=pz(320),zBottom=pz(353),run=zBottom-zTop,rise=1.55-LOW,length=Math.hypot(run,rise),pitch=Math.atan2(rise,run);
+    for(const x of[150,163]){
+      const rail=box(.16,.16,length,'#1d9ccc',px(x),(1.55+LOW)/2+.95,(zTop+zBottom)/2);rail.rotation.x=pitch;
+      const mid=box(.10,.10,length,'#1d9ccc',px(x),(1.55+LOW)/2+.42,(zTop+zBottom)/2);mid.rotation.x=pitch;
+      for(let i=0;i<=8;i++){const t=i/8,z=zTop+run*t,y=1.55-rise*t;box(.14,1.0,.14,'#1d9ccc',px(x),y+.5,z)}
+    }
   // Suman to Petit: 3 m bridge between the second floors
   slab(98,316,104,332,.3,1.5+3.6,'#e8e1cb');for(const y of[316,331.5])slab(98,y,104,y+.5,.9,1.5+4.2,'#1747d6');
   // Suman to Goldenberg: 1 m gap, landing with stairs down both ways
@@ -393,44 +461,39 @@ gate(-246,-22,'FCU ANNEX CAMPUS');
   slab(276,450,282,462,.3,-.15,'#e8e1cb');for(const y of[450,461.5])slab(276,y,282,y+.5,.9,.45,'#1747d6');
   const low=LOW+3.6;for(let k=0;k<8;k++){const t=-(k+1)*(-low)/8;slab(180,469+k*2,186,471+k*2,.3,t-.15,k%2?'#c9c2a8':'#e8e1cb')}
   for(const x of[180,185.6])for(let k=0;k<8;k++)slab(x,469+k*2,x+.4,471+k*2,.9,-(k+1)*(-low)/8+.45,'#1747d6');
-  // College Canteen, right side of Suman facing the Railway gate
+  // College Canteen, right side of Suman facing the Emmanuel gate
   slab(28,358,58,420,.2,.15,'#9aa0a6');for(const x of[29,57])for(const y of[359,389,419])box(.4,4,.4,'#dddddd',px(x),2,pz(y));
   const r=new THREE.Mesh(roofGeo(32*S,64*S,1.6),new THREE.MeshLambertMaterial({color:'#b5432f',side:THREE.DoubleSide}));r.position.set(px(43),4,pz(389));scene.add(r);
   for(const y of[372,389,406]){box(5,.2,1.4,'#8a6440',px(43),1.2,pz(y));box(.3,1,.3,'#555555',px(43),.6,pz(y))}
   const c=new THREE.Group();c.position.set(px(28)-.2,3.2,pz(389));c.rotation.y=-Math.PI/2;scene.add(c);sign('COLLEGE CANTEEN',10,1.3,0,0,0,c,'#b5432f','#ffffff');
-  // wall along the empty lot, from the President's Flat round to the Railway gate
+  // wall along the empty lot, from the President's Flat round to the Emmanuel gate
   const W=[[358,340],[358,482],[283,482],[283,512],[87,512],[87,449],[24,449],[24,345]];
   for(let i=1;i<W.length;i++){const[a,b]=W[i-1],[c,d]=W[i],x1=px(a),z1=pz(b),x2=px(c),z2=pz(d),L=Math.hypot(x2-x1,z2-z1);
     const m=box(.6,7.6,L+.6,'#c4bfb2',(x1+x2)/2,-1.3,(z1+z2)/2);m.rotation.y=Math.atan2(x2-x1,z2-z1)}
-  // stairway from the CN corridor roof (Masa and Brodbeck second floor) down at Masa's side
-  for(const x of[291.6,296.4])slab(x,283,x+.3,357,.9,4.2,'#54c4c0');
-  for(let k=0;k<12;k++){const t=3.6-(k+1)*.3;slab(297,285+k*2,303,287+k*2,.3,t,'#8fdcd6')}
-  slab(294,283,303,285,.3,3.55,'#8fdcd6');
-  for(const y of[285,297,309])for(const x of[297,303])box(.25,6.4-(y-285)*.27,.25,'#54c4c0',px(x),(6.4-(y-285)*.27)/2,pz(y));
-  const sr=box(7*S,.25,Math.hypot(26*S,3.5),'#2f9e74',px(300),4.7,pz(297));sr.rotation.x=Math.atan(3.5/(26*S))}
+  // Masa's former rear stair assembly is removed; the new driveway stair is modelled in masa().
 const groups=[],tags=[];
 const sel=document.querySelector('#go');
 B.forEach((b,i)=>{
-  const [n,x,z,rects,,f,known,wall]=b,g=new THREE.Group(),h=(n==='Roblee Hall'?1:f)*3.6;
+  const [n,x,z,rects,,f,known,wall]=b,g=new THREE.Group(),h=n==='Masa Building'?10.8:(n==='Roblee Hall'?1:f)*3.6;
   g.position.set(x,0,z);if(n==='Senior High Building'||n==='Suman Building')g.rotation.y=Math.PI;g.userData.i=i;
   rects.forEach(([cx,cz,w,d,t])=>{
     const part=new THREE.Group();part.position.set(cx,0,cz);part.rotation.y=t*Math.PI/180;g.add(part);
     if(n==='FCU Covered Gym'){box(w,.2,d,'#c9a27c',0,0,0,part);for(let u=-w/2+.5;u<=w/2;u+=(w-1)/8)for(const v of[-d/2+.5,d/2-.5])box(.6,h,.6,'#8f969e',u,h/2,v,part);
       for(const u of[-w/2+.5,w/2-.5])for(const v of[-d/4,0,d/4])box(.6,h,.6,'#8f969e',u,h/2,v,part)}
-    else if(n!=='Centennial Building')box(w,h,d,wall,0,h/2,0,part);
+    else if(n!=='Centennial Building'&&n!=='Masa Building')box(w,h,d,wall,0,h/2,0,part);
     if(FRONT[n])FRONT[n](part,w,d,part.userData.k=g.children.length-1);
     
     const roof=new THREE.Mesh(n==='Centennial Building'?roofGeo(28,18,4):roofGeo(w+1.2,d+1.2,n==='Nursery and Kindergarten Building'?2.6:Math.min(w,d)*.22+1),new THREE.MeshLambertMaterial({color:b[10],side:THREE.DoubleSide}));
     roof.position.y=h+(n==='Centennial Building'?.6:0);roof.castShadow=true;part.add(roof);
     if(n==='Roblee Hall'){roof.geometry=roofGeo(31*S,110*S,Math.min(w,d)*.22+1);roof.position.x=S;roof.position.z=-1.5*S}
     if(n==='Elementary Building'||n==='Centennial Building')part.remove(roof);
-    if(/Masa|Brodbeck/.test(n)){part.remove(roof);box(w+.4,.5,d+.4,'#7f9a96',0,h+.3,0,part)}
+    if(n==='Masa Building'){part.remove(roof)}else if(n==='Brodbeck Building'){part.remove(roof);box(w+.4,.5,d+.4,'#7f9a96',0,h+.3,0,part)}
     if(n==='University Library'){part.remove(roof);const v=new THREE.Mesh(new THREE.CylinderGeometry(d/2+.8,d/2+.8,w+1,32,1,false,0,Math.PI),mat('#9fbf8f'));v.rotation.z=Math.PI/2;v.scale.x=.32;v.position.y=h;v.castShadow=true;part.add(v);
       const R=(d/2+.8)*.32;[['FILAMER CHRISTIAN UNIVERSITY',w*.85,2.6,d*.2],['FCU LIBRARY',w*.5,2.6,-d*.18]].forEach(([t,tw,th,z])=>{sign(t,tw,th,0,0,0,part,'#9fbf8f','#ffffff');const m=part.children[part.children.length-1],q=z/(d/2+.8);m.position.set(0,h+R*Math.sqrt(1-q*q)+.15,z);m.rotation.x=-Math.PI/2+Math.atan(.32*q/Math.sqrt(1-q*q))})}
     if(n==='FCU Covered Gym'){const ry=h+Math.min(w,d)*.22+.6;box(w*.62,1.6,d*.14,'#9fc09a',0,ry,0,part);box(w*.66,.3,d*.18,'#b4d0ac',0,ry+.95,0,part)}
     if(n==='Petit Building'){const c=new THREE.Mesh(roofGeo(w*.55,d*.55,2.2),new THREE.MeshLambertMaterial({color:'#a8805c',side:THREE.DoubleSide}));c.position.y=h+Math.min(w,d)*.22+1-2.15;part.add(c)}
     if(n==='Technology Building'){part.remove(roof);box(w+.4,.5,d+.4,'#a9c4a0',0,h+.3,0,part)}
-    for(let k=0;k<(n==='Centennial Building'||n==='FCU Covered Gym'?0:h/3.6);k++){const y=k*3.6+2;
+    if(n!=='Masa Building')for(let k=0;k<(n==='Centennial Building'||n==='FCU Covered Gym'?0:h/3.6);k++){const y=k*3.6+2;
       for(let u=-w/2+2;u<w/2-1;u+=3.5){if(n!=='Centennial Building')box(1.6,1.7,.2,'#33506e',u,y,d/2+.05,part);box(1.6,1.7,.2,'#33506e',u,y,-d/2-.05,part)}
       for(let v=-d/2+2;v<d/2-1;v+=3.5){if(n!=='Senior High Building')box(.2,1.7,1.6,'#33506e',w/2+.05,y,v,part);if(!/Suman|Masa|Brodbeck/.test(n))box(.2,1.7,1.6,'#33506e',-w/2-.05,y,v,part)}
     }
