@@ -38,9 +38,9 @@ const S=.55,px=x=>(x-280)*S,pz=y=>(y-300)*S;
 const G='From the FCU Freshmen Walk Map.';
 const D=[
 ['Centennial Building',[[312,268,447,310]],3,1,'#f7f9ff','Cashier, Registrar, Accounting and administration offices, President\'s Office and College of Teacher Education. Rooftop multi-purpose room.'],
-['Robbins Hall',[[418,140,445,253]],2,0,'#efe6cf','Heritage building from 1914. HRDC, Alumni Affairs, Publications, Research, Extension and more.'],
-['Guest House',[[306,182,380,250]],2,0,'#f1ece0',G],
-['Hospital-side building',[[304,141,322,178]],1,0,'#eeeeee','The label on the map was too small to read. Tell me its name.'],
+['Robbins Hall',[[410,180,446,250]],2,0,'#efe6cf','Heritage building from 1914. HRDC, Alumni Affairs, Publications, Research, Extension and more.'],
+['Guest House',[[326,180,362,250]],2,0,'#f1ece0',G],
+['Mini Hospital (Nursing)',[[304,141,322,178]],1,0,'#eeeeee','The label on the map was too small to read. Tell me its name.'],
 ['Suman Building',[[46,296,98,348],[58,286,86,296]],2,0,'#f6f6f2','Heritage building from 1925, at the Railway Street gate. Ground floor: University Clinic, then the Office of Student Affairs facing the CAS office, Socio-Cultural Office and University Enterprise. Second floor: CAS classrooms, Student Republic, The Hillside Echo, The Filamerian, University Chapel and Chaplain\'s Office. The College Canteen is below Suman, beside the HRM Laboratory.'],
 ['Petit Building',[[126,304,171,346]],2,0,'#e8e2d2',G],
 ['Masa Building',[[262,282,289,330]],3,1,'#54c4c0','College of Nursing, with the Apollo human simulator. The CN corridor runs through Masa and Brodbeck to Roblee Hall, past the MIS Office and nursing faculty.'],
@@ -85,6 +85,7 @@ box(169.45,1,320,'#86ad66',-85.275,-.6,0);box(17.05,1,191.9,'#86ad66',7.975,-.6,
 function area(x1,y1,x2,y2,c,h=.1){box((x2-x1)*S,.2,(y2-y1)*S,c,px((x1+x2)/2),h,pz((y1+y2)/2))}
 area(40,255,468,344,'#d8cdb0',0);area(40,480,468,515,'#d8cdb0',0);area(40,462,310,480,'#d8cdb0',0);area(356,462,468,480,'#d8cdb0',0);area(40,344,310,358,'#d8cdb0',0);area(40,358,279,372,'#d8cdb0',0);area(40,372,310,462,'#d8cdb0',0);area(356,344,468,462,'#d8cdb0',0);area(40,85,300,250,'#a9abad',.05);
 [[105,255,447,268],[105,268,116,380],[116,370,155,480],[447,110,468,345],[318,325,468,340]].forEach(r=>area(...r,'#4b4f57',.15));
+area(298,268,326,344,'#4b4f57',.15);area(312,340,342,344,'#4b4f57',.15);
 area(195,305,260,350,'#3d4247',.2);area(207,309,251,346,'#b9826a',.3);area(208,310,250,311,'#c8313a',.45);area(208,344,250,345,'#c8313a',.45);area(208,310,209,345,'#c8313a',.45);area(249,310,250,345,'#c8313a',.45);box(23,1,.15,'#eeeeee',px(229),2.4,pz(327));box(.3,3,.3,'#555555',px(208),1.5,pz(327));box(.3,3,.3,'#555555',px(250),1.5,pz(327));
 area(382,207,418,247,'#c9a26b',.2);
 area(510,0,540,600,'#5b5f66',-3.9);
@@ -183,7 +184,7 @@ function nursing(p,w,d,stairs){const f=face(p,-Math.PI/2,w/2),L=d,aqua='#54c4c0'
   for(let k=0;k<3;k++){const y=k*3.6;for(let i=0;i<n;i++){const x=-L/2+bw*(i+.5);box(1.3,2.3,.15,'#1d3438',x-1,y+1.35,.25,f);box(1.8,1.4,.15,'#1d3438',x+1.1,y+1.9,.25,f)}
     if(k){box(L,.5,1.8,aqua,0,y,.9,f);box(L,.2,.2,'#dff6f3',0,y+1.35,1.75,f);box(L,.12,.12,'#dff6f3',0,y+.85,1.75,f);for(let x=-L/2;x<=L/2;x+=.9)box(.14,1.1,.14,'#dff6f3',x,y+.8,1.75,f)}}
   box(L+.4,.5,2.4,aqua,0,11,1,f);for(let i=0;i<=n;i++)box(.45,11,.45,aqua,-L/2+bw*i,5.5,1.75,f);
-  if(stairs){const x=-L/2+4;for(let k=0;k<3;k++){const st=box(7.4,.7,1.6,'#8fdcd6',x,k*3.6+1.8,3,f);st.rotation.z=(k%2?-1:1)*.46;box(1.8,.4,1.8,'#8fdcd6',x+(k%2?-3.6:3.6),k*3.6+3.6,3,f)}
+  if(stairs){const x=-L/2+4;for(let k=0;k<3;k++){const st=box(7.4,.7,1.6,'#8fdcd6',x,k*3.6+1.8,3,f);st.rotation.z=(k%2?1:-1)*.46;box(1.8,.4,1.8,'#8fdcd6',x+(k%2?3.6:-3.6),k*3.6+3.6,3,f)}
     sign('BRODBECK',5,.8,L/4,7,1.95,f,aqua,'#0f3b3d')}
   else sign('COLLEGE OF NURSING',Math.min(10,L*.6),.9,0,7.4,1.95,f,aqua,'#ffffff');
 }
@@ -341,7 +342,8 @@ gate(-246,-22,'FCU ANNEX CAMPUS');
   for(let k=0;k<10;k++)step(320-k,372,321-k,378,J+(k+1)*.28,k%2?'#c9c2a8':'#e8e1cb');
   slab(308,372,311,462,.3,-.15,'#e8e1cb');
   // hanging walkway on Roblee's side: canopy over the stairs down to the back of the gym
-  slab(280,364,311,372,.3,-.15,'#e8e1cb');slab(280,364,311,364.3,.9,.45,'#1747d6');
+  slab(280,369,311,372,.3,-.15,'#e8e1cb');slab(280,369,311,369.3,.9,.45,'#1747d6');
+  slab(282,356,285,369,.3,-.15,'#e8e1cb');for(const x of[282,284.7])slab(x,356,x+.3,369,.9,.45,'#1747d6');
   for(let y=390;y<=460;y+=10){box(.1,.9,.1,'#1747d6',px(310.9),.45,pz(y));box(.15,5,.15,'#8b877c',px(310.7),-2.8,pz(y))}
   box(.1,.1,W(390,460),'#1747d6',px(310.9),.9,cz(390,460));
   // about half a metre along CHTM Laboratory, leading back to the male CR
@@ -351,14 +353,20 @@ gate(-246,-22,'FCU ANNEX CAMPUS');
   cr(308,319,0,'PWD CR');cr(332,347,J,'MALE CR');
   // small stairway from the PWD CR down to the male CR
   for(let k=0;k<10;k++)step(319+k*1.3,462,320.3+k*1.3,469,-(k+1)*.28,k%2?'#c9c2a8':'#e8e1cb')}
-// Raised ground about one floor up: Guest House and Prayer Garden
+// Uphill behind Centennial: mini hospital, guest house, small CR and Prayer Garden
 {const H=4.4,t=(x1,y1,x2,y2,h,y,c)=>box((x2-x1)*S,h,(y2-y1)*S,c,px((x1+x2)/2),y,pz((y1+y2)/2));
-  for(const r of[[303,180,416,256],[325,134,416,180]]){t(...r,H,H/2,'#a79f8c');t(...r,.2,H+.05,'#7fae5f')}
-  t(386,150,394,252,.1,H+.2,'#d8cdb0');t(386,196,414,203,.1,H+.2,'#d8cdb0');
-  box(.3,3.2,.3,'#ffffff',px(402),H+1.6,pz(170));box(1.8,.3,.3,'#ffffff',px(402),H+2.4,pz(170));
-  for(const y of[186,214,232])box(3,.5,.9,'#8a6440',px(406),H+.6,pz(y));
-  for(const[x,y]of[[412,150],[412,180],[412,246],[338,146],[364,146]]){const m=new THREE.Mesh(new THREE.IcosahedronGeometry(1.4,0),mat('#3f8a45'));m.position.set(px(x),H+1.2,pz(y));scene.add(m)}
-  sign('PRAYER GARDEN',9,1.4,px(400),H+1.4,pz(254),scene,'#2f5d3a','#ffffff')}
+  for(const r of[[303,178,406,256],[303,134,406,178]]){t(...r,H,H/2,'#a79f8c');t(...r,.2,H+.05,'#7fae5f')}
+  // Prayer Garden, same size as the guest house
+  t(386,180,390,250,.1,H+.2,'#d8cdb0');t(370,213,406,217,.1,H+.2,'#d8cdb0');
+  box(.3,3.2,.3,'#ffffff',px(378),H+1.6,pz(188));box(1.8,.3,.3,'#ffffff',px(378),H+2.4,pz(188));
+  for(const y of[196,232])box(3,.5,.9,'#8a6440',px(397),H+.6,pz(y));
+  for(const[x,y]of[[374,240],[400,186],[400,243]]){const m=new THREE.Mesh(new THREE.IcosahedronGeometry(1.4,0),mat('#3f8a45'));m.position.set(px(x),H+1.2,pz(y));scene.add(m)}
+  sign('PRAYER GARDEN',9,1.4,px(388),H+1.4,pz(254),scene,'#2f5d3a','#ffffff');
+  // small comfort room between the guest house and the garden
+  t(363,200,370,214,2.6,H+1.3,'#f1ece0');t(362.5,199.5,370.5,214.5,.3,H+2.75,'#2f7d68');sign('CR',2,.9,px(366.5),H+1.9,pz(214)+.1,scene);
+  // short stairs from the garden to the back of Robbins Hall's second floor
+  for(let k=0;k<3;k++)t(406+k,211,407+k,219,.3,H-(k+1)*.27,k%2?'#c9c2a8':'#e8e1cb');
+  t(409,211,410.5,219,.3,3.5,'#e8e1cb');box(.15,2.2,1.6,'#20242a',px(410)-.1,4.7,pz(215))}
 const groups=[],tags=[];
 const sel=document.querySelector('#go');
 B.forEach((b,i)=>{
@@ -371,6 +379,7 @@ B.forEach((b,i)=>{
     
     const roof=new THREE.Mesh(n==='Centennial Building'?roofGeo(28,18,4):roofGeo(w+1.2,d+1.2,n==='Nursery and Kindergarten Building'?2.6:Math.min(w,d)*.22+1),new THREE.MeshLambertMaterial({color:b[10],side:THREE.DoubleSide}));
     roof.position.y=h+(n==='Centennial Building'?.6:0);roof.castShadow=true;part.add(roof);
+    if(n==='Roblee Hall'){roof.geometry=roofGeo(31*S,110*S,Math.min(w,d)*.22+1);roof.position.x=S;roof.position.z=-1.5*S}
     if(n==='Elementary Building'||n==='Centennial Building')part.remove(roof);
     if(/Masa|Brodbeck/.test(n)){part.remove(roof);box(w+.4,.5,d+.4,'#7f9a96',0,h+.3,0,part)}
     if(n==='University Library'){part.remove(roof);const v=new THREE.Mesh(new THREE.CylinderGeometry(d/2+.8,d/2+.8,w+1,32,1,false,0,Math.PI),mat('#9fbf8f'));v.rotation.z=Math.PI/2;v.scale.x=.32;v.position.y=h;v.castShadow=true;part.add(v);
@@ -383,7 +392,7 @@ B.forEach((b,i)=>{
       for(let v=-d/2+2;v<d/2-1;v+=3.5){if(n!=='Senior High Building')box(.2,1.7,1.6,'#33506e',w/2+.05,y,v,part);if(!/Suman|Masa|Brodbeck/.test(n))box(.2,1.7,1.6,'#33506e',-w/2-.05,y,v,part)}
     }
   });
-  if(n==='Guest House')g.position.y=4.4;
+  if(n==='Guest House'||n==='Mini Hospital (Nursing)')g.position.y=4.4;
   scene.add(g);groups.push(g);
   const t=document.createElement('div');t.className='tag';t.textContent=n;t.onclick=()=>pick(i);document.body.appendChild(t);tags.push(t);
   sel.add(new Option(n,i));
