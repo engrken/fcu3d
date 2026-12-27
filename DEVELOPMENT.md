@@ -1,3 +1,18 @@
+## Driveway removal and refined Gym descent — December 27, 2026
+
+**Status:** Implemented and deployed to production on December 27, 2026.
+
+### Changes
+- Removed the remaining elevated vehicular driveway deck, its connector apron and the painted lane markings.
+- Removed the former flat curved vehicle-exit road surface. The former exit location now transitions into a continuous pedestrian slope toward the FCU Covered Gym.
+- Replaced the short, straight Petit/Open-Court-to-Gym ramp with a longer curved ramp ribbon. Its height eases continuously from the upper landing level to the Gym level to avoid an abrupt straight drop.
+- Removed the guardrails, mid-rails and railing posts from the former Petit-to-Gym descent. The transverse Petit-to-Open-Court slope remains open and without railings.
+- Preserved the Gym, Open Court, Petit Building, campus perimeter streets, covered walk and unrelated stairs.
+
+### Verification
+- The inline Three.js module passed a JavaScript syntax parse after the geometry changes.
+- Source assertions confirm that the vehicular driveway deck, connector apron, road markings and Petit-to-Gym railing assembly are gone, while the new slope and retained campus features remain.
+
 ## Roadside parking and Masa Building stair removal — December 27, 2026
 
 **Status:** Implemented in the production-branch source.

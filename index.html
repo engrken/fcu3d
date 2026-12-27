@@ -112,10 +112,8 @@ const LOW=-4.76,HOLES=[[310,344,356,480],[279,358,310,372],[279,356,289,359],[15
     if(!inside(mx,c-.5))wall((b-a)*S,.3,px(mx),pz(c));if(!inside(mx,d+.5))wall((b-a)*S,.3,px(mx),pz(d))}}
 area(40,85,300,250,'#a9abad',.05);
 [[447,110,468,345],[318,325,468,340]].forEach(r=>area(...r,'#4b4f57',.15));
-// Elevated main road follows the lower edge of the covered-walk canopy.
-// Its finished surface is deliberately level with the canopy top (Y = 6.2 m).
-area(105,273,447,282,'#4b4f57',6.1);
-area(298,268,326,344,'#4b4f57',.15);area(312,340,342,344,'#4b4f57',.15);
+// The former vehicular driveway and its connector apron have been removed.
+
 area(195,305,260,350,'#3d4247',.2);area(207,309,251,346,'#b9826a',.3);area(208,310,250,311,'#c8313a',.45);area(208,344,250,345,'#c8313a',.45);area(208,310,209,345,'#c8313a',.45);area(249,310,250,345,'#c8313a',.45);box(23,1,.15,'#eeeeee',px(229),2.4,pz(327));box(.3,3,.3,'#555555',px(208),1.5,pz(327));box(.3,3,.3,'#555555',px(250),1.5,pz(327));
 area(382,207,418,247,'#c9a26b',.2);
 area(510,0,540,600,'#5b5f66',-3.9);
@@ -136,6 +134,24 @@ function mapRibbon(points,width,height,color){
   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geo.setIndex(indices);geo.computeVertexNormals();
   const mesh=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color,side:THREE.DoubleSide}));mesh.receiveShadow=true;scene.add(mesh);return {curve,mesh};
 }
+
+function mapSlopeRibbon(points,width,startHeight,endHeight,color){
+  const curve=new THREE.CatmullRomCurve3(points.map(([x,y])=>new THREE.Vector3(px(x),0,pz(y))),false,'centripetal');
+  const segments=120,positions=[],indices=[];
+  for(let i=0;i<=segments;i++){
+    const t=i/segments,p=curve.getPointAt(t),tan=curve.getTangentAt(t).normalize();
+    const side=new THREE.Vector3(-tan.z,0,tan.x).multiplyScalar(width/2);
+    const eased=t*t*(3-2*t),y=startHeight+(endHeight-startHeight)*eased;
+    positions.push(p.x+side.x,y,p.z+side.z,p.x-side.x,y,p.z-side.z);
+    if(i<segments){const a=i*2;indices.push(a,a+1,a+2,a+1,a+3,a+2)}
+  }
+  const geo=new THREE.BufferGeometry();
+  geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+  geo.setIndex(indices);geo.computeVertexNormals();
+  const mesh=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color,side:THREE.DoubleSide}));
+  mesh.receiveShadow=true;scene.add(mesh);
+  return {curve,mesh};
+}
 // Two-part covered walk: level second-floor deck, a smoothly rounded bend, then a diagonal
 // approach into the open corridor between Petit and Suman. The green canopy is at Y=6.2 m.
 {
@@ -155,9 +171,8 @@ function mapRibbon(points,width,height,color){
     const g=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),48,.055,6,false);scene.add(new THREE.Mesh(g,mat('#e8f1ed')))};
   edgeRails(1.62);edgeRails(-1.62);
 }
-// Raised road and rounded car exit on the right-hand (screen-right) end of the straight run.
-mapRibbon([[105,277],[100,274],[96,268],[94,261],[98,254],[107,248],[118,244]],5.8,6.2,'#4b4f57');
-for(let x=110;x<440;x+=18)box(3,.06,.12,'#e8e8e8',px(x),6.23,pz(277.5));
+// Smooth pedestrian descent begins at the former car-exit location and reaches the FCU Covered Gym.
+mapSlopeRibbon([[118,244],[150,260],[178,278],[202,298],[215,325],[224,353]],7.8,1.55,LOW,'#8d897e');
 // Roadside parking pads, shed and their short access spur are intentionally removed.
 for(let x=330;x<420;x+=14)tree(px(x),pz(130));
 [[135,405],[135,430],[370,372],[420,372],[440,390],[455,405]].forEach(([x,y])=>tree(px(x),pz(y)));
@@ -533,18 +548,9 @@ gate(-246,-22,'FCU ANNEX CAMPUS');
     q.setAttribute('position',new THREE.Float32BufferAttribute([...a,...e,...d,...a,...d,...b],3));q.computeVertexNormals();scene.add(new THREE.Mesh(q,new THREE.MeshLambertMaterial({color:c,side:THREE.DoubleSide})))};
   slab(42,282,150,349,1.5,.75,'#b9b2a0');
   // Open Court remains directly beyond the horizontal covered-walk edge, with the Gym behind it.
-  // First slope: a broad, straight descent from the Open Court side toward the FCU Covered Gym.
-  ramp(164,304,193,353,[1.55,1.55],[LOW,LOW],'#8d897e');
-  // Second slope: a transverse fall from the Petit frontage leftward toward the Open Court side.
+  // The direct car-exit-to-Gym slope is a continuous curved ribbon (defined above), with no railings.
+  // Retain the separate transverse slope from Petit toward the Open Court, also without railings.
   ramp(150,296,188,316,[1.55,.15],[1.55,.15],'#a39a89');
-  {
-    const zTop=pz(304),zBottom=pz(353),run=zBottom-zTop,rise=1.55-LOW,length=Math.hypot(run,rise),pitch=Math.atan2(rise,run);
-    for(const x of[164,193]){
-      const rail=box(.16,.16,length,'#1d9ccc',px(x),(1.55+LOW)/2+.95,(zTop+zBottom)/2);rail.rotation.x=pitch;
-      const mid=box(.10,.10,length,'#1d9ccc',px(x),(1.55+LOW)/2+.42,(zTop+zBottom)/2);mid.rotation.x=pitch;
-      for(let i=0;i<=10;i++){const t=i/10,z=zTop+run*t,y=1.55-rise*t;box(.14,1.0,.14,'#1d9ccc',px(x),y+.5,z)}
-    }
-  }
   // Clear, open hallway between Suman's outer wall and Petit's inner wall.
   // The 3.3 m gap is paved at second-floor level and the diagonal covered walk terminates here.
   slab(98,296,104,349,.28,5.05,'#d8cdb0');
