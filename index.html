@@ -208,11 +208,11 @@ function masa(p,w,d){
   const stairZ=-d*.12,stairWidth=4.2,run=8,steps=12;
   const columnsZ=[-d/2+.45,-d/4,0,d/4,d/2-.45];
   for(const z of columnsZ){
-    box(.62,ground,.62,aqua,-w/2+.42,ground/2,z,p);
-    if(Math.abs(z-stairZ)>stairWidth/2+.5)box(.62,ground,.62,aqua,w/2-.42,ground/2,z,p);
+    if(Math.abs(z-stairZ)>stairWidth/2+.5)box(.62,ground,.62,aqua,-w/2+.42,ground/2,z,p);
+    box(.62,ground,.62,aqua,w/2-.42,ground/2,z,p);
   }
   for(const x of[-w/2+.42,0,w/2-.42])for(const z of[-d/2+.45,d/2-.45])
-    if(!(x>w/2-1&&Math.abs(z-stairZ)<stairWidth/2+.5))box(.62,ground,.62,aqua,x,ground/2,z,p);
+    if(!(x< -w/2+1&&Math.abs(z-stairZ)<stairWidth/2+.5))box(.62,ground,.62,aqua,x,ground/2,z,p);
   // Two upper floors only; there is no enclosed ground-floor storey.
   box(w,upperHeight,d,aqua,0,ground+upperHeight/2,0,p);
   const front=face(p,-Math.PI/2,w/2),L=d,n=Math.max(2,Math.round(L/6)),bw=L/n;
@@ -234,30 +234,30 @@ function masa(p,w,d){
   sign('COLLEGE OF NURSING',Math.min(10,L*.6),.9,0,top-1.4,1.95,front,aqua,'#ffffff');
 
   // Driveway-facing second-floor hall landing and entrance.
-  box(1.7,.28,stairWidth+1,aqua,w/2+.8,ground,stairZ,p);
-  box(.16,2.35,1.55,'#20242a',w/2+.12,ground+1.18,stairZ,p);
-  const hallLabel=face(p,Math.PI/2,w/2+.2);
+  box(1.7,.28,stairWidth+1,aqua,-w/2-.8,ground,stairZ,p);
+  box(.16,2.35,1.55,'#20242a',-w/2-.12,ground+1.18,stairZ,p);
+  const hallLabel=face(p,-Math.PI/2,w/2+.2);
   sign('SECOND FLOOR HALL',5.8,.72,-stairZ,ground+2.65,0,hallLabel,'#ffffff','#164b60');
   for(const z of[stairZ-stairWidth/2,stairZ+stairWidth/2]){
-    box(1.3,.12,.12,aqua,w/2+.9,ground+1.0,z,p);
-    box(.12,1.0,.12,aqua,w/2+1.5,ground+.5,z,p);
+    box(1.3,.12,.12,aqua,-w/2-.9,ground+1.0,z,p);
+    box(.12,1.0,.12,aqua,-w/2-1.5,ground+.5,z,p);
   }
 
   // Exterior stair rises from the driveway to the second-floor hallway.
-  const tread=run/steps,rise=ground/steps,startX=w/2+run;
+  const tread=run/steps,rise=ground/steps,startX=-w/2-run;
   for(let i=0;i<steps;i++){
-    const x=startX-(i+.5)*tread,y=(i+1)*rise;
+    const x=startX+(i+.5)*tread,y=(i+1)*rise;
     box(tread+.06,.2,stairWidth,'#8fdcd6',x,y-.1,stairZ,p);
-    box(.14,rise,stairWidth,deep,startX-i*tread-.07,y-rise/2,stairZ,p);
+    box(.14,rise,stairWidth,deep,startX+i*tread+.07,y-rise/2,stairZ,p);
   }
   const angle=Math.atan2(ground,run);
   for(const z of[stairZ-stairWidth/2,stairZ+stairWidth/2]){
-    const rail=box(run+.15,.16,.16,aqua,w/2+run/2,ground/2+1.0,z,p);
-    rail.rotation.z=-angle;
-    const midRail=box(run+.15,.10,.10,'#dff6f3',w/2+run/2,ground/2+.48,z,p);
-    midRail.rotation.z=-angle;
+    const rail=box(run+.15,.16,.16,aqua,-w/2-run/2,ground/2+1.0,z,p);
+    rail.rotation.z=angle;
+    const midRail=box(run+.15,.10,.10,'#dff6f3',-w/2-run/2,ground/2+.48,z,p);
+    midRail.rotation.z=angle;
     for(let i=0;i<=6;i++){
-      const t=i/6,x=startX-run*t,y=ground*t;
+      const t=i/6,x=startX+run*t,y=ground*t;
       box(.14,1.0,.14,aqua,x,y+.5,z,p);
     }
   }
