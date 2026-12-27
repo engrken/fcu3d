@@ -510,7 +510,7 @@ gate(-246,-22,'FCU ANNEX CAMPUS');
   for(let i=1;i<W.length;i++){
     const[a,b]=W[i-1],[c,d]=W[i],x1=px(a),z1=pz(b),x2=px(c),z2=pz(d),dx=x2-x1,dz=z2-z1,L=Math.hypot(dx,dz);
     const angle=Math.atan2(dx,dz);
-    if(i!==W.length-1){
+    if(i<W.length-2){
       const m=box(.6,7.6,L+.6,'#c4bfb2',(x1+x2)/2,-1.3,(z1+z2)/2);m.rotation.y=angle;
     }else{
       // Refined gate-side wall: solid panels, a continuous coping and evenly spaced stone piers.
@@ -521,7 +521,8 @@ gate(-246,-22,'FCU ANNEX CAMPUS');
         const base=box(.76,.48,span-.58,'#aaa493',x,-4.36,z);base.rotation.y=angle;
         const cap=box(.78,.42,span-.58,'#d5d0c4',x,2.18,z);cap.rotation.y=angle;
       }
-      for(let j=0;j<=count;j++){
+      // Keep a single pier at the bend where the two refined runs meet.
+      for(let j=(i===W.length-1?1:0);j<=count;j++){
         const along=j*span,x=x1+ux*along,z=z1+uz*along;
         box(.92,7.5,.92,'#b7b09f',x,-1.05,z);
       }
