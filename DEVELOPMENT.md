@@ -1,3 +1,18 @@
+## Roadside parking and Masa Building stair removal — December 27, 2026
+
+**Status:** Implemented in the production-branch source.
+
+### Changes
+- Removed the two marked parking bays beside the elevated driveway, the central shed and its paved pad, and the short spur that connected the parking row to the driveway.
+- Kept the elevated main driveway, its curved vehicle exit, road markings, covered walk and surrounding campus circulation unchanged.
+- Removed Masa Building's exterior driveway stair flight, tread/stringer geometry and stair handrails.
+- Restored the Masa ground-level support columns at the former stair opening. Retained the open ground floor, two upper floors, façade, second-floor hall entrance/landing and connection to the College of Nursing corridor.
+- Left all other campus stairways and the Annex campus geometry unchanged.
+
+### Verification
+- The embedded Three.js module passed a JavaScript syntax parse after the edit; the existing browser CDN imports were preserved.
+- Source checks confirmed the roadside parking and shed labels/geometry and the Masa exterior stair block are absent, while the raised driveway and covered-walk geometry remain.
+
 # FCU 3D — Development Notes
 
 ## West-side campus circulation and perimeter update — December 27, 2026
