@@ -504,15 +504,29 @@ gate(-246,-22,'FCU ANNEX CAMPUS');
   slab(276,450,282,462,.3,-.15,'#e8e1cb');for(const y of[450,461.5])slab(276,y,282,y+.5,.9,.45,'#1747d6');
   const low=LOW+3.6;for(let k=0;k<8;k++){const t=-(k+1)*(-low)/8;slab(180,469+k*2,186,471+k*2,.3,t-.15,k%2?'#c9c2a8':'#e8e1cb')}
   for(const x of[180,185.6])for(let k=0;k<8;k++)slab(x,469+k*2,x+.4,471+k*2,.9,-(k+1)*(-low)/8+.45,'#1747d6');
-  // College Canteen, right side of Suman facing the Emmanuel gate
-  slab(28,358,58,420,.2,.15,'#9aa0a6');for(const x of[29,57])for(const y of[359,389,419])box(.4,4,.4,'#dddddd',px(x),2,pz(y));
-  const r=new THREE.Mesh(roofGeo(32*S,64*S,1.6),new THREE.MeshLambertMaterial({color:'#b5432f',side:THREE.DoubleSide}));r.position.set(px(43),4,pz(389));scene.add(r);
-  for(const y of[372,389,406]){box(5,.2,1.4,'#8a6440',px(43),1.2,pz(y));box(.3,1,.3,'#555555',px(43),.6,pz(y))}
-  const c=new THREE.Group();c.position.set(px(28)-.2,3.2,pz(389));c.rotation.y=-Math.PI/2;scene.add(c);sign('COLLEGE CANTEEN',10,1.3,0,0,0,c,'#b5432f','#ffffff');
-  // wall along the empty lot, from the President's Flat round to the Emmanuel gate
-  const W=[[358,340],[358,482],[283,482],[283,512],[87,512],[87,449],[24,449],[24,345]];
-  for(let i=1;i<W.length;i++){const[a,b]=W[i-1],[c,d]=W[i],x1=px(a),z1=pz(b),x2=px(c),z2=pz(d),L=Math.hypot(x2-x1,z2-z1);
-    const m=box(.6,7.6,L+.6,'#c4bfb2',(x1+x2)/2,-1.3,(z1+z2)/2);m.rotation.y=Math.atan2(x2-x1,z2-z1)}
+  // College Canteen is rebuilt beside Suman and attached to its group below.
+  // Perimeter wall: retain the existing campus boundary, but carry the Goldenberg/canteen-side run directly to the Emmanuel gate.
+  const W=[[358,340],[358,482],[283,482],[283,512],[87,512],[87,449],[47.3,449],[39,274.6]];
+  for(let i=1;i<W.length;i++){
+    const[a,b]=W[i-1],[c,d]=W[i],x1=px(a),z1=pz(b),x2=px(c),z2=pz(d),dx=x2-x1,dz=z2-z1,L=Math.hypot(dx,dz);
+    const angle=Math.atan2(dx,dz);
+    if(i!==W.length-1){
+      const m=box(.6,7.6,L+.6,'#c4bfb2',(x1+x2)/2,-1.3,(z1+z2)/2);m.rotation.y=angle;
+    }else{
+      // Refined gate-side wall: solid panels, a continuous coping and evenly spaced stone piers.
+      const count=Math.ceil(L/7.5),span=L/count,ux=dx/L,uz=dz/L;
+      for(let j=0;j<count;j++){
+        const along=(j+.5)*span,x=x1+ux*along,z=z1+uz*along;
+        const panel=box(.55,6.7,span-.72,'#c4bfb2',x,-1.25,z);panel.rotation.y=angle;
+        const base=box(.76,.48,span-.58,'#aaa493',x,-4.36,z);base.rotation.y=angle;
+        const cap=box(.78,.42,span-.58,'#d5d0c4',x,2.18,z);cap.rotation.y=angle;
+      }
+      for(let j=0;j<=count;j++){
+        const along=j*span,x=x1+ux*along,z=z1+uz*along;
+        box(.92,7.5,.92,'#b7b09f',x,-1.05,z);
+      }
+    }
+  }
   // Masa's former rear stair assembly is removed; the new driveway stair is modelled in masa().
 }
 const groups=[],tags=[];
@@ -557,6 +571,27 @@ B.forEach((b,i)=>{
   const sumanIndex=B.findIndex(b=>b[0]==='Suman Building');
   if(sumanIndex<0||!groups[sumanIndex])throw new Error('Suman Building group was not created.');
   gate(-18.8,20.35,'FCU GATE (EMMANUEL)',0,groups[sumanIndex]);
+
+  // College Canteen: a full Suman-sized footprint, positioned beside Suman just inside the Emmanuel gate.
+  const canteen = new THREE.Group();
+  canteen.position.set(-45,0,0);
+  groups[sumanIndex].add(canteen);
+  const cw=28.6,cd=34.1;
+  box(cw,.22,cd,'#b9b2a0',0,.12,0,canteen);
+  for(const z of[-cd/2,0,cd/2])for(const x of[-cw/2,cw/2])box(.8,7.1,.8,'#d5d0c4',x,3.55,z,canteen);
+  for(const z of[-cd/2,cd/2])for(let x=-cw/2+7;x<cw/2;x+=7)box(.55,7,.55,'#c4bfb2',x,3.5,z,canteen);
+  for(const x of[-cw/2,cw/2])box(.55,7,cd,'#c4bfb2',x,3.5,0,canteen);
+  for(const z of[-cd/2,cd/2])box(cw,.38,.7,'#d5d0c4',0,7.05,z,canteen);
+  for(const x of[-cw/2,cw/2])box(.7,.38,cd,'#d5d0c4',x,7.05,0,canteen);
+  const canteenRoof=new THREE.Mesh(roofGeo(cw+1.6,cd+1.6,2.4),new THREE.MeshLambertMaterial({color:'#b5432f',side:THREE.DoubleSide}));
+  canteenRoof.position.y=7.2;canteenRoof.castShadow=true;canteen.add(canteenRoof);
+  // Serving counter and open-air dining tables.
+  box(12,1.3,1.6,'#8a6440',0,1.15,-cd/2+4,canteen);
+  for(const x of[-8,-2,4,10]){
+    box(4,.18,1.25,'#8a6440',x,1.25,2,canteen);
+    for(const z of[-1,5])box(1.2,.18,.45,'#6b5138',x,1.05,z,canteen);
+  }
+  sign('COLLEGE CANTEEN',16,1.3,0,5.6,cd/2+.22,canteen,'#b5432f','#ffffff');
 }
 
 let current=null,arranging=false,fly=null;
