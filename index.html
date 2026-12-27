@@ -410,7 +410,7 @@ const groups=[],tags=[];
 const sel=document.querySelector('#go');
 B.forEach((b,i)=>{
   const [n,x,z,rects,,f,known,wall]=b,g=new THREE.Group(),h=(n==='Roblee Hall'?1:f)*3.6;
-  g.position.set(x,0,z);g.userData.i=i;
+  g.position.set(x,0,z);if(n==='Senior High Building')g.rotation.y=Math.PI;g.userData.i=i;
   rects.forEach(([cx,cz,w,d,t])=>{
     const part=new THREE.Group();part.position.set(cx,0,cz);part.rotation.y=t*Math.PI/180;g.add(part);
     if(n==='FCU Covered Gym'){box(w,.2,d,'#c9a27c',0,0,0,part);for(let u=-w/2+.5;u<=w/2;u+=(w-1)/8)for(const v of[-d/2+.5,d/2-.5])box(.6,h,.6,'#8f969e',u,h/2,v,part);
