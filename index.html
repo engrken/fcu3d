@@ -55,7 +55,14 @@ const D=[
 ['CHTM Laboratory Building',[[313,418,346,458]],1,1,'#f1ece0','At the foot of the stairs beside Roblee Hall, with a small male CR behind it.'],
 ["President's Flat House",[[326,358,342,406]],2,1,'#e9dcc0','President\'s Flat on the second floor from the driveway, with a nursing classroom below it. The Guidance Office is on the lower level, down the stairs.']
 ];
-const B=D.map(([n,r,f,k,c,d])=>{const x=(Math.min(...r.map(a=>a[0]))+Math.max(...r.map(a=>a[2])))/2,y=(Math.min(...r.map(a=>a[1]))+Math.max(...r.map(a=>a[3])))/2;const rc=n==='FCU Covered Gym'?'#9fc09a':n==='Suman Building'?'#2f7d68':n==='Petit Building'?'#5f9470':/Masa|Brodbeck/.test(n)?'#2f9e8c':'#4f8f74';return [n,px(x),pz(y),r.map(([a,b,e,h])=>[((a+e)/2-x)*S,((b+h)/2-y)*S,(e-a)*S,(h-b)*S,0]),0,f,k,c,0,d,rc]});
+const B=D.map(([n,r,f,k,c,d])=>{
+  const x=(Math.min(...r.map(a=>a[0]))+Math.max(...r.map(a=>a[2])))/2;
+  const y=(Math.min(...r.map(a=>a[1]))+Math.max(...r.map(a=>a[3])))/2;
+  const rc=n==='FCU Covered Gym'?'#9fc09a':n==='Suman Building'?'#2f7d68':n==='Petit Building'?'#5f9470':/Masa|Brodbeck/.test(n)?'#2f9e8c':'#4f8f74';
+  // Widen Suman's front facade to 34 m and shift its facade centre so it backs all three entrance features.
+  const mappedRects=n==='Suman Building'?[[0,-9.5,28.6,34,0]]:r.map(([a,b,e,h])=>[((a+e)/2-x)*S,((b+h)/2-y)*S,(e-a)*S,(h-b)*S,0]);
+  return [n,px(x),pz(y),mappedRects,0,f,k,c,0,d,rc]
+});
 
 
 // Annex campus, traced from a satellite screenshot: [centre x, centre y, width, length, tilt]
@@ -357,10 +364,14 @@ const FRONT={'Roblee Hall':roblee,'CHTM Laboratory Building':chtm,'AVCC':avcc,"P
 // Emmanuel Street, gates and stairs between the two campuses (spacing is schematic)
 box(14,.3,240,'#5b5f66',-188,.05,0);
 function label3d(t,w,x,y,z,rot,parent=scene){const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=rot;parent.add(g);sign(t,w,w*.13,0,0,0,g,'#ffffff','#14532d')}
-function gate(x,z,name,rotationY=0,parent=scene){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=rotationY;
-  const r=new THREE.Mesh(new THREE.CylinderGeometry(3.4,3.4,9,20,1,true,0,Math.PI),new THREE.MeshLambertMaterial({color:'#4fbfae',side:THREE.DoubleSide}));r.rotation.z=Math.PI/2;r.scale.x=.7;r.position.set(0,4.6,0);g.add(r);
-  for(const u of[-4.5,4.5])for(const v of[-3.3,3.3])box(.8,4.6,.8,'#7fd0c4',u,2.3,v,g);
-  label3d(name,11,-4.7,7.8,0,-Math.PI/2,g);parent.add(g)}
+function gate(x,z,name,rotationY=0,parent=scene,width=6.6,depth=9){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=rotationY;
+  const radius=width/2;
+  const r=new THREE.Mesh(new THREE.CylinderGeometry(radius,radius,depth,20,1,true,0,Math.PI),new THREE.MeshLambertMaterial({color:'#4fbfae',side:THREE.DoubleSide}));
+  r.rotation.z=Math.PI/2;r.scale.x=.7;r.position.set(0,4.6,0);g.add(r);
+  for(const u of[-depth/2,depth/2])for(const v of[-width/2,width/2])box(.8,4.6,.8,'#7fd0c4',u,2.3,v,g);
+  if(name==='FCU GATE (EMMANUEL)')label3d(name,8,-depth/2-.25,7.8,0,-Math.PI/2,g);
+  else label3d(name,11,-4.7,7.8,0,-Math.PI/2,g);
+  parent.add(g)}
 // The Emmanuel gate is attached directly to Suman after its building group is created.
 for(let i=0;i<25;i++)box(.55,.3+i*.01,4,i%2?'#8b8b86':'#a9a9a2',-178+i*1.2,.3,pz(272));
 for(let i=0;i<14;i++)box(1,.3,4,i%2?'#8b8b86':'#a9a9a2',-178+i*2.1,.3,pz(285));
@@ -519,7 +530,7 @@ gate(-246,-22,'FCU ANNEX CAMPUS');
   for(const x of[180,185.6])for(let k=0;k<8;k++)slab(x,469+k*2,x+.4,471+k*2,.9,-(k+1)*(-low)/8+.45,'#1747d6');
   // College Canteen is rebuilt beside Suman and attached to its group below.
   // Perimeter wall: retain the existing campus boundary, but carry the Goldenberg/canteen-side run directly to the Emmanuel gate.
-  const W=[[358,340],[358,345],[358,358],[358,482],[283,482],[283,512],[87,512],[87,449],[3,449],[3,351],[29,351]];
+  const W=[[358,340],[358,345],[358,358],[358,482],[283,482],[283,512],[87,512],[87,449],[3,449],[3,351]];
   for(let i=1;i<W.length;i++){
     // Leave a full opening where the elevated covered walk crosses this boundary.
     if(i===2)continue;
@@ -588,35 +599,56 @@ B.forEach((b,i)=>{
   sel.add(new Option(n,i));
 });
 
-// Attach Emmanuel gate directly to Suman so it inherits the same rotation and position.
-// Local placement puts the gate flush against Suman's rotated lower-left corner.
+// Frontage composition attached to Suman. The local X axis points out from the facade;
+// local Z runs left-to-right when viewed from the front courtyard.
 {
   const sumanIndex=B.findIndex(b=>b[0]==='Suman Building');
   if(sumanIndex<0||!groups[sumanIndex])throw new Error('Suman Building group was not created.');
-  gate(-18.8,20.35,'FCU GATE (EMMANUEL)',0,groups[sumanIndex]);
 
-  // College Canteen: half-size footprint on Suman's side flank, beside the Emmanuel gate.
-  const canteen = new THREE.Group();
-  // Suman is raised 1.5 m; offset the canteen so its floor sits at site grade.
-  // Local transform for a flush side-by-side position: 0.375 m clear of Suman and 1 m from the Emmanuel gate.
-  canteen.position.set(6.15,-1.5,26.55);
+  const facadeX=-14.3;
+  // Landmark: 9 m wide by 4 m deep, with its back edge flush to Suman.
+  const landmark=new THREE.Group();
+  landmark.position.set(facadeX+2,0,-19.5);
+  groups[sumanIndex].add(landmark);
+  box(4,.3,9,'#b9b2a0',0,.15,0,landmark);
+  box(2.3,.5,2.0,'#d5d0c4',-.1,.55,0,landmark);
+  box(1.45,2.45,1.35,'#78b8b1',-.1,2.0,0,landmark);
+  box(2.0,.24,1.85,'#d5d0c4',-.1,3.35,0,landmark);
+  const landmarkPlaque=new THREE.Group();
+  landmarkPlaque.position.set(-.8,2.35,0);landmarkPlaque.rotation.y=-Math.PI/2;landmark.add(landmarkPlaque);
+  sign('LANDMARK',4.4,.62,0,0,0,landmarkPlaque,'#ffffff','#164b60');
+
+  // Small oval feature centered in front of the Landmark, separated by a 0.4 m gap.
+  const oval=new THREE.Group();oval.position.set(facadeX-4.7,0,-19.5);groups[sumanIndex].add(oval);
+  const ovalRim=new THREE.Mesh(new THREE.CylinderGeometry(1,1,.22,48),mat('#a99f8d'));
+  ovalRim.scale.set(.9,1,1.9);ovalRim.position.y=.11;oval.add(ovalRim);
+  const ovalInset=new THREE.Mesh(new THREE.CylinderGeometry(1,1,.10,48),mat('#5baeb7'));
+  ovalInset.scale.set(.72,1,1.68);ovalInset.position.y=.27;oval.add(ovalInset);
+
+  // Gate: 4.8 m wide × 10 m deep. Back edge exactly flush to Suman's facade.
+  gate(facadeX-5,-9.4,'FCU GATE (EMMANUEL)',0,groups[sumanIndex],4.8,10);
+
+  // College Canteen: 12 m wide × 10 m deep, immediately right of gate with a 1 m clear gap.
+  const canteen=new THREE.Group();
+  canteen.position.set(facadeX-5,0,0);
   groups[sumanIndex].add(canteen);
-  const cw=14.3,cd=17.05;
+  const cw=10,cd=12;
   box(cw,.22,cd,'#b9b2a0',0,.12,0,canteen);
   for(const z of[-cd/2,0,cd/2])for(const x of[-cw/2,cw/2])box(.65,3.55,.65,'#d5d0c4',x,1.775,z,canteen);
-  for(const z of[-cd/2,cd/2])for(let x=-cw/2+4.5;x<cw/2;x+=4.5)box(.45,3.5,.45,'#c4bfb2',x,1.75,z,canteen);
+  for(const z of[-cd/2,cd/2])for(let x=-cw/2+3;x<cw/2;x+=3)box(.45,3.5,.45,'#c4bfb2',x,1.75,z,canteen);
   for(const x of[-cw/2,cw/2])box(.45,3.5,cd,'#c4bfb2',x,1.75,0,canteen);
   for(const z of[-cd/2,cd/2])box(cw,.28,.55,'#d5d0c4',0,3.5,z,canteen);
   for(const x of[-cw/2,cw/2])box(.55,.28,cd,'#d5d0c4',x,3.5,0,canteen);
   const canteenRoof=new THREE.Mesh(roofGeo(cw+1.0,cd+1.0,1.2),new THREE.MeshLambertMaterial({color:'#b5432f',side:THREE.DoubleSide}));
   canteenRoof.position.y=3.65;canteenRoof.castShadow=true;canteen.add(canteenRoof);
-  // Serving counter and open-air dining tables.
-  box(8,1.3,1.2,'#8a6440',0,1.15,-cd/2+2.4,canteen);
-  for(const x of[-4,0,4]){
-    box(3,.18,1.0,'#8a6440',x,1.25,1.5,canteen);
-    for(const z of[-.8,3.8])box(.9,.18,.4,'#6b5138',x,1.05,z,canteen);
+  box(1.2,1.3,8,'#8a6440',-3.6,1.15,0,canteen);
+  for(const z of[-3.5,0,3.5]){
+    box(1.0,.18,3,'#8a6440',1.0,1.25,z,canteen);
+    for(const x of[-.8,3.8])box(.4,.18,.9,'#6b5138',x,1.05,z,canteen);
   }
-  sign('COLLEGE CANTEEN',9,.9,0,2.8,cd/2+.16,canteen,'#b5432f','#ffffff');
+  const canteenPlaque=new THREE.Group();
+  canteenPlaque.position.set(-cw/2-.08,2.75,0);canteenPlaque.rotation.y=-Math.PI/2;canteen.add(canteenPlaque);
+  sign('COLLEGE CANTEEN',8.6,.85,0,0,0,canteenPlaque,'#ffffff','#b5432f');
 }
 
 let current=null,arranging=false,fly=null;
