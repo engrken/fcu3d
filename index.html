@@ -608,18 +608,18 @@ B.forEach((b,i)=>{
   const facadeX=-14.3;
   // Landmark: 9 m wide by 4 m deep, with its back edge flush to Suman.
   const landmark=new THREE.Group();
-  landmark.position.set(facadeX+2,0,-19.5);
+  landmark.position.set(facadeX-2,0,-19.5);
   groups[sumanIndex].add(landmark);
   box(4,.3,9,'#b9b2a0',0,.15,0,landmark);
   box(2.3,.5,2.0,'#d5d0c4',-.1,.55,0,landmark);
   box(1.45,2.45,1.35,'#78b8b1',-.1,2.0,0,landmark);
   box(2.0,.24,1.85,'#d5d0c4',-.1,3.35,0,landmark);
   const landmarkPlaque=new THREE.Group();
-  landmarkPlaque.position.set(-.8,2.35,0);landmarkPlaque.rotation.y=-Math.PI/2;landmark.add(landmarkPlaque);
+  landmarkPlaque.position.set(-2.05,2.35,0);landmarkPlaque.rotation.y=-Math.PI/2;landmark.add(landmarkPlaque);
   sign('LANDMARK',4.4,.62,0,0,0,landmarkPlaque,'#ffffff','#164b60');
 
   // Small oval feature centered in front of the Landmark, separated by a 0.4 m gap.
-  const oval=new THREE.Group();oval.position.set(facadeX-4.7,0,-19.5);groups[sumanIndex].add(oval);
+  const oval=new THREE.Group();oval.position.set(facadeX-5.5,0,-19.5);groups[sumanIndex].add(oval);
   const ovalRim=new THREE.Mesh(new THREE.CylinderGeometry(1,1,.22,48),mat('#a99f8d'));
   ovalRim.scale.set(.9,1,1.9);ovalRim.position.y=.11;oval.add(ovalRim);
   const ovalInset=new THREE.Mesh(new THREE.CylinderGeometry(1,1,.10,48),mat('#5baeb7'));
