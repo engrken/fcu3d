@@ -2,7 +2,7 @@
 
 ## West-side campus circulation and perimeter update — December 27, 2026
 
-**Status:** Implemented in the Three.js scene; production verification follows deployment.
+**Status:** Implemented and deployed to production on December 27, 2026. Production alias returned HTTP 200; deployed source commit: `161971ec17c7711141581ae7926ddf18c01f09a9` (deployment `dpl_AbMmQpR2BuLdeujhjw6NBAjdfv68`).
 
 ### Layout changes
 - Replaced the straight covered-walk strip with a horizontal second-floor segment from Masa, a rounded transition, and a diagonal branch into the Suman–Petit hallway. The diagonal is narrowed to stay outside Petit's front footprint.
@@ -14,7 +14,7 @@
 - Added dedicated Campus Top-down and Campus Angled camera presets for review. Existing Suman camera presets remain.
 
 ### Verification notes
-- The index module passed a JavaScript syntax parse after the geometry changes.
+- The index module passed a JavaScript syntax parse after the geometry changes. The deployed canonical page was also checked for the new controls, diagonal path, parking zones, road elevation, and canteen-side wall endpoint.
 - Exact dimensions/positions are coordinate-based approximations from the written layout brief. The referenced new top-down attachment was not available in the conversation file set during this revision; final alignment should be compared with that source diagram when accessible.
 - No external map provider, database, or paid mapping service was added.
 - Preserve the prior Suman frontage and Annex guardhouse/Annex building geometry.
