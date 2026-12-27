@@ -653,7 +653,7 @@ addEventListener('pointerdown',e=>{
 },true);
 addEventListener('pointermove',e=>{if(!drag)return;cast(e);const p=ray.ray.intersectPlane(ground,new THREE.Vector3());if(p)drag.g.position.copy(p.add(drag.off))});
 addEventListener('pointerup',e=>{
-  if(!drag&&!arranging&&down&&e.target===el&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<6){const g=hit(e);if(g)pick(g.userData.i)}
+  if(!drag&&!arranging&&down&&e.button===0&&e.target===el&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<6){const g=hit(e);if(g)pick(g.userData.i)}
   drag=null;down=null;ctl.enabled=true;
 });
 addEventListener('pointercancel',()=>{drag=null;down=null;ctl.enabled=true});
