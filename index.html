@@ -375,7 +375,7 @@ gate(-246,-22,'FCU ANNEX CAMPUS');
 
 // Annex guard house and raised connector: the flipped overpass now lands at its elevated entry platform.
 {
-  const gx=-250,gz=-30,gateX=-246,gateZ=-22;
+  const gx=-250,gz=-30;
   const baseX=ax(578),baseZ=az(885),bridgeEndX=baseX+9.5*Math.cos(.1),bridgeEndZ=baseZ-9.5*Math.sin(.1);
   const landingX=gx-3.5,landingZ=gz;
   const dx=landingX-bridgeEndX,dz=landingZ-bridgeEndZ,L=Math.hypot(dx,dz),yaw=-Math.atan2(dz,dx);
@@ -412,7 +412,7 @@ gate(-246,-22,'FCU ANNEX CAMPUS');
   }
   for(const x of[stairX-1.5,stairX+1.5]){
     const rail=box(.14,.14,Math.hypot(run,rise),'#54c4c0',x,2,stairZ-run/2);
-    rail.rotation.x=Math.atan2(rise,run);
+    rail.rotation.x=-Math.atan2(rise,run);
   }
 }
 // Main campus volleyball court: FCU marker, flagpole and parked cars
