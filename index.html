@@ -602,7 +602,7 @@ gate(-246,-22,'FCU ANNEX CAMPUS');
   // Continuous Goldenberg-to-Canteen boundary: behind Goldenberg, along the outer
   // (west) side of Suman, then terminating at the outside corner of the College Canteen.
   // It deliberately does not run through Suman or behind the Emmanuel Gate.
-  const W=[[358,340],[358,345],[358,358],[358,482],[283,482],[283,512],[87,512],[87,449],[118,449],[42,449],[42,267],[61,267]];
+  const W=[[358,340],[358,345],[358,358],[358,482],[283,482],[283,512],[87,512],[87,449],[118,449],[42,449],[42,267],[61,273]];
   for(let i=1;i<W.length;i++){
     const[a,b]=W[i-1],[c,d]=W[i],x1=px(a),z1=pz(b),x2=px(c),z2=pz(d),dx=x2-x1,dz=z2-z1,L=Math.hypot(dx,dz);
     if(L<.01)continue;
