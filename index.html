@@ -519,7 +519,7 @@ gate(-246,-22,'FCU ANNEX CAMPUS');
   for(const x of[180,185.6])for(let k=0;k<8;k++)slab(x,469+k*2,x+.4,471+k*2,.9,-(k+1)*(-low)/8+.45,'#1747d6');
   // College Canteen is rebuilt beside Suman and attached to its group below.
   // Perimeter wall: retain the existing campus boundary, but carry the Goldenberg/canteen-side run directly to the Emmanuel gate.
-  const W=[[358,340],[358,345],[358,358],[358,482],[283,482],[283,512],[87,512],[87,449],[30,449],[30,293]];
+  const W=[[358,340],[358,345],[358,358],[358,482],[283,482],[283,512],[87,512],[87,449],[3,449],[3,351],[29,351]];
   for(let i=1;i<W.length;i++){
     // Leave a full opening where the elevated covered walk crosses this boundary.
     if(i===2)continue;
@@ -598,7 +598,8 @@ B.forEach((b,i)=>{
   // College Canteen: half-size footprint on Suman's side flank, beside the Emmanuel gate.
   const canteen = new THREE.Group();
   // Suman is raised 1.5 m; offset the canteen so its floor sits at site grade.
-  canteen.position.set(-23,-1.5,33);
+  // Local transform for a flush side-by-side position: 0.375 m clear of Suman and 1 m from the Emmanuel gate.
+  canteen.position.set(6.15,-1.5,26.55);
   groups[sumanIndex].add(canteen);
   const cw=14.3,cd=17.05;
   box(cw,.22,cd,'#b9b2a0',0,.12,0,canteen);
