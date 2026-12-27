@@ -440,7 +440,7 @@ gate(-246,-22,'FCU ANNEX CAMPUS');
   }
   for(let x=127.8;x<142.5;x+=2.1)box(1.1,.1,9,'#f2f2f2',x,-3.72,gz+14)}
 // Welcome-side overpass, rotated 180 degrees and moved beside the Avenue Guard House.
-{const g=new THREE.Group();g.position.set(121,0,-2);g.rotation.y=Math.PI;scene.add(g);
+{const g=new THREE.Group();g.position.set(124,0,-2);g.rotation.y=Math.PI;scene.add(g);
   box(5,.5,8,'#e8b82a',0,1,0,g);
   for(const a of[-2,2])for(const b of[-3.5,3.5])box(.4,8,.4,'#e8b82a',a,0,b,g);
   box(6,.5,9,'#9aa0a6',0,4.2,0,g);
@@ -517,11 +517,11 @@ gate(-246,-22,'FCU ANNEX CAMPUS');
   for(const x of[180,185.6])for(let k=0;k<8;k++)slab(x,469+k*2,x+.4,471+k*2,.9,-(k+1)*(-low)/8+.45,'#1747d6');
   // College Canteen is rebuilt beside Suman and attached to its group below.
   // Perimeter wall: retain the existing campus boundary, but carry the Goldenberg/canteen-side run directly to the Emmanuel gate.
-  const W=[[358,340],[358,482],[283,482],[283,512],[87,512],[87,449],[47.3,449],[50,274.6],[39,274.6]];
+  const W=[[358,340],[358,482],[283,482],[283,512],[87,512],[87,449],[30,449],[30,293]];
   for(let i=1;i<W.length;i++){
     const[a,b]=W[i-1],[c,d]=W[i],x1=px(a),z1=pz(b),x2=px(c),z2=pz(d),dx=x2-x1,dz=z2-z1,L=Math.hypot(dx,dz);
     const angle=Math.atan2(dx,dz);
-    if(i<W.length-3){
+    if(i<W.length-2){
       const m=box(.6,7.6,L+.6,'#c4bfb2',(x1+x2)/2,-1.3,(z1+z2)/2);m.rotation.y=angle;
     }else{
       // Refined gate-side wall: solid panels, a continuous coping and evenly spaced stone piers.
@@ -584,10 +584,10 @@ B.forEach((b,i)=>{
   if(sumanIndex<0||!groups[sumanIndex])throw new Error('Suman Building group was not created.');
   gate(-18.8,20.35,'FCU GATE (EMMANUEL)',0,groups[sumanIndex]);
 
-  // College Canteen: a full Suman-sized footprint, positioned beside Suman just inside the Emmanuel gate.
+  // College Canteen: half-size footprint on Suman's side flank, beside the Emmanuel gate.
   const canteen = new THREE.Group();
   // Suman is raised 1.5 m; offset the canteen so its floor sits at site grade.
-  canteen.position.set(-31.5,-1.5,25);
+  canteen.position.set(-23,-1.5,33);
   groups[sumanIndex].add(canteen);
   const cw=14.3,cd=17.05;
   box(cw,.22,cd,'#b9b2a0',0,.12,0,canteen);
