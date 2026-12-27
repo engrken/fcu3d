@@ -38,18 +38,18 @@ const S=.55,px=x=>(x-280)*S,pz=y=>(y-300)*S;
 const G='From the FCU Freshmen Walk Map.';
 const D=[
 ['Centennial Building',[[312,268,447,310]],3,1,'#f7f9ff','Cashier, Registrar, Accounting and administration offices, President\'s Office and College of Teacher Education. Rooftop multi-purpose room.'],
-['Robbins Hall',[[410,180,446,250]],2,0,'#efe6cf','Heritage building from 1914. HRDC, Alumni Affairs, Publications, Research, Extension and more.'],
-['Guest House',[[326,180,362,250]],2,0,'#f1ece0',G],
+['Robbins Hall',[[411,180,447,250]],2,0,'#efe6cf','Heritage building from 1914. HRDC, Alumni Affairs, Publications, Research, Extension and more.'],
+['Guest House',[[345,215,363,250]],2,0,'#f1ece0',G],
 ['Mini Hospital (Nursing)',[[304,141,322,178]],1,0,'#eeeeee','The label on the map was too small to read. Tell me its name.'],
 ['Suman Building',[[46,296,98,348],[58,286,86,296]],2,0,'#f6f6f2','Heritage building from 1925, at the Railway Street gate. Ground floor: University Clinic, then the Office of Student Affairs facing the CAS office, Socio-Cultural Office and University Enterprise. Second floor: CAS classrooms, Student Republic, The Hillside Echo, The Filamerian, University Chapel and Chaplain\'s Office. The College Canteen is below Suman, beside the HRM Laboratory.'],
-['Petit Building',[[126,304,171,346]],2,0,'#e8e2d2',G],
+['Petit Building',[[104,304,149,346]],2,0,'#e8e2d2',G],
 ['Masa Building',[[262,282,289,330]],3,1,'#54c4c0','College of Nursing, with the Apollo human simulator. The CN corridor runs through Masa and Brodbeck to Roblee Hall, past the MIS Office and nursing faculty.'],
 ['Brodbeck Building',[[262,333,289,356]],3,1,'#54c4c0','College of Nursing. Shares the CN corridor with Masa that leads to Roblee Hall.'],
 ['AVCC',[[293,340,309,357]],1,1,'#e8eef2','Behind Brodbeck. It faces the Guidance Office, three steps down.'],
 ['Roblee Hall',[[281,372,308,478]],2,1,'#f4f4f0','Two floors. The ground floor has the Physics and Chemistry Laboratory, facing the stage of the FCU Gym. Beside it, under the back of the hall, are the CCJE Office and CCJE laboratory rooms. A PWD CR is at its back corner. ROTC and Security offices are also below the hall.'],
 ['FCU Covered Gym',[[156,353,279,441]],3,0,'#dfe3e8',G],
-['Giffin Building',[[157,444,280,469]],2,0,'#f0e2c4',G],
-['Goldenberg Building',[[61,383,96,480],[96,383,118,402],[96,440,118,458]],2,1,'#f0e2c4','College of Business and Accountancy.'],
+['Giffin Building',[[182,444,276,469]],2,0,'#f0e2c4',G],
+['Goldenberg Building',[[61,350,96,447],[96,350,118,369],[96,407,118,425]],2,1,'#f0e2c4','College of Business and Accountancy.'],
 ['Cantiller Building',[[89,485,182,508]],2,0,'#e9dcc0','Home of the College of Hospitality and Tourism Management (CHTM).'],
 ['CHTM Laboratory Building',[[313,418,346,458]],1,1,'#f1ece0','At the foot of the stairs beside Roblee Hall, with a small male CR behind it.'],
 ["President's Flat House",[[326,358,342,406]],2,1,'#e9dcc0','President\'s Flat on the second floor from the driveway, with a nursing classroom below it. The Guidance Office is on the lower level, down the stairs.']
@@ -81,9 +81,22 @@ Object.assign(sun.shadow.camera,{left:-150,right:150,top:150,bottom:-150,far:500
 
 const mat=c=>new THREE.MeshLambertMaterial({color:c,emissive:/^#(ffffff|f7f9ff)$/.test(c)?'#5a606c':'#000000'});
 function box(w,h,d,c,x,y,z,parent=scene){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c));m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;parent.add(m);return m}
-box(169.45,1,320,'#86ad66',-85.275,-.6,0);box(17.05,1,191.9,'#86ad66',7.975,-.6,-64.05);box(17.05,1,120.4,'#86ad66',7.975,-.6,99.8);box(62.2,1,320,'#86ad66',72.9,-.6,0);box(25.3,1,184.2,'#86ad66',29.15,-.6,-67.9);box(25.3,1,61,'#86ad66',29.15,-.6,129.5);box(66,1,320,'#86ad66',137,-4.6,0);box(.8,4.5,320,'#b8b2a4',104,-2.35,0);
+box(66,1,320,'#86ad66',137,-4.6,0);box(.8,4.5,320,'#b8b2a4',104,-2.35,0);
 function area(x1,y1,x2,y2,c,h=.1){box((x2-x1)*S,.2,(y2-y1)*S,c,px((x1+x2)/2),h,pz((y1+y2)/2))}
-area(40,255,468,344,'#d8cdb0',0);area(40,480,468,515,'#d8cdb0',0);area(40,462,310,480,'#d8cdb0',0);area(356,462,468,480,'#d8cdb0',0);area(40,344,310,358,'#d8cdb0',0);area(40,358,279,372,'#d8cdb0',0);area(40,372,310,462,'#d8cdb0',0);area(356,344,468,462,'#d8cdb0',0);area(40,85,300,250,'#a9abad',.05);
+const LOW=-4.76,HOLES=[[310,344,356,480],[279,358,310,372],[279,356,289,359],[156,353,281,443],[182,443,281,470],[89,470,188,511],[150,320,163,353]];
+{const inside=(x,y)=>HOLES.some(h=>x>h[0]&&x<h[2]&&y>h[1]&&y<h[3]);
+  const cut=(a,b,i)=>[...new Set([a,b,...HOLES.flatMap(h=>[h[i],h[i+2]]).filter(v=>v>a&&v<b)])].sort((p,q)=>p-q);
+  const fill=(x1,y1,x2,y2,h,y,c)=>{const xs=cut(x1,x2,0),ys=cut(y1,y2,1);for(let i=1;i<xs.length;i++)for(let j=1;j<ys.length;j++)
+    if(!inside((xs[i-1]+xs[i])/2,(ys[j-1]+ys[j])/2))box((xs[i]-xs[i-1])*S,h,(ys[j]-ys[j-1])*S,c,px((xs[i-1]+xs[i])/2),y,pz((ys[j-1]+ys[j])/2))};
+  fill(-29.1,9.1,469.1,590.9,1,-.6,'#86ad66');fill(40,255,468,515,.2,0,'#d8cdb0');
+  // floor and retaining walls of the sunken areas
+  const xs=cut(0,480,0),ys=cut(200,540,1);
+  for(let i=1;i<xs.length;i++)for(let j=1;j<ys.length;j++){const a=xs[i-1],b=xs[i],c=ys[j-1],d=ys[j],mx=(a+b)/2,my=(c+d)/2;if(!inside(mx,my))continue;
+    box((b-a)*S,.2,(d-c)*S,'#b9b2a0',px(mx),LOW-.2,pz(my));
+    const wall=(w,t,x,y)=>box(w,5,t,'#a79f8c',x,-2.5,y);
+    if(!inside(a-.5,my))wall(.3,(d-c)*S,px(a),pz(my));if(!inside(b+.5,my))wall(.3,(d-c)*S,px(b),pz(my));
+    if(!inside(mx,c-.5))wall((b-a)*S,.3,px(mx),pz(c));if(!inside(mx,d+.5))wall((b-a)*S,.3,px(mx),pz(d))}}
+area(40,85,300,250,'#a9abad',.05);
 [[105,255,447,268],[105,268,116,380],[116,370,155,480],[447,110,468,345],[318,325,468,340]].forEach(r=>area(...r,'#4b4f57',.15));
 area(298,268,326,344,'#4b4f57',.15);area(312,340,342,344,'#4b4f57',.15);
 area(195,305,260,350,'#3d4247',.2);area(207,309,251,346,'#b9826a',.3);area(208,310,250,311,'#c8313a',.45);area(208,344,250,345,'#c8313a',.45);area(208,310,209,345,'#c8313a',.45);area(249,310,250,345,'#c8313a',.45);box(23,1,.15,'#eeeeee',px(229),2.4,pz(327));box(.3,3,.3,'#555555',px(208),1.5,pz(327));box(.3,3,.3,'#555555',px(250),1.5,pz(327));
@@ -162,7 +175,7 @@ function centennial(p,w,d){const F=d/2,white='#f7f9ff',blue='#1747d6',glass='#26
   box(gw-1,5,.2,'#e6d9b0',gx,2.5,1.25,E);for(const u of[-1.8,1.8])box(2.8,3.8,.2,'#1d1a18',gx+u,2.6,1.4,E);
   box(gw+1,1.5,7,white,gx,6.1,4.4,E);box(gw+1.1,.3,7.1,blue,gx,5.3,4.4,E);sign('FILAMER CHRISTIAN UNIVERSITY',gw,1.2,gx,6.2,7.95,E,white,'#1f4d38');
   for(const u of[-gw/2+1,gw/2-1])box(.9,5.3,.9,'#e8d9a8',gx+u,2.65,7,E);
-  for(let q=0;q<4;q++)box(gw-3,.25,.9,blue,gx,.2+q*.25,8.6-q*.8,E);
+  for(let q=0;q<4;q++)box(9,.25,.9,blue,gx-1.5,.2+q*.25,8.6-q*.8,E);
   // link and tower: square to the road
   box(5,18,4.6,white,w/2+2,9,-4,p);for(let y=4;y<18;y+=3.5)box(5.2,.25,4.8,blue,w/2+2,y,-4,p);
   box(8,h,8,white,w/2-2,h/2,-7.5,p);
@@ -174,8 +187,8 @@ function centennial(p,w,d){const F=d/2,white='#f7f9ff',blue='#1747d6',glass='#26
       box(tw-4,.3,.6,blue,x,y-1.55,3.2,T);box(tw-4,.2,.3,blue,x,y-2.4,3.1,T)}
     const top=new THREE.Shape();arch(top,0,0,tw-4,1.3);const tm=new THREE.Mesh(new THREE.ShapeGeometry(top),mat(glass));tm.position.set(x,3.4+3*5.3+1.2,3.07);T.add(tm);
     box(tw+.6,.5,8.8,'#8c2f2a',x,th+.25,-1,T);roof(x,th+1.6,-1,6.8,T)}
-  // entrance ramp with blue rails
-  {const r=box(3,.3,8,'#9aa0a6',4.6,.7,5,E);r.rotation.x=.14;for(const u of[3.2,6]){const rl=box(.15,.15,8,blue,u,1.9,5,E);rl.rotation.x=.14;for(let z=1.5;z<9;z+=1.8)box(.15,1.3,.15,blue,u,1.9-(z-5)*.14-.6,z,E)}}
+  // inclined ramp inside the porch, beside the stairway
+  {const r=box(2.6,.3,3.6,'#9aa0a6',.4,.6,7.4,E);r.rotation.x=.3;for(const u of[-1,1.8]){const rl=box(.12,.12,3.8,blue,u,1.6,7.4,E);rl.rotation.x=.3;for(const z of[6,7.4,8.8])box(.12,1,.12,blue,u,1.1-(z-7.4)*.3,z,E)}}
 }
 function brodbeckLower(p,w,d){box(w,5.4,d,'#54c4c0',0,-2.7,0,p);const f=face(p,0,d/2),x=w/2-3;
   box(2.2,2.4,.2,'#20242a',x,-3.56,.1,f);sign('BRODBECK GROUND FLOOR',7,.8,x-1,-1.6,.25,f)}
@@ -323,21 +336,15 @@ gate(-246,-22,'FCU ANNEX CAMPUS');
 // Lower level: stairs from the covered walk down past the Guidance Office, with a branch west to the gym
 {const W=(a,b)=>(b-a)*S,cx=(a,b)=>px((a+b)/2),cz=(a,b)=>pz((a+b)/2),wall='#a79f8c';
   const slab=(x1,y1,x2,y2,h,y,c)=>box(W(x1,x2),h,W(y1,y2),c,cx(x1,x2),y,cz(y1,y2));
-  slab(310,344,356,480,.4,-5.4,'#b9b2a0');slab(279,358,310,372,.4,-5.4,'#b9b2a0');
-  for(const[a,b]of[[344,358]])box(.4,5.4,W(a,b),wall,px(310),-2.7,cz(a,b));
-  box(.4,5.4,W(344,480),wall,px(356),-2.7,cz(344,480));box(W(310,356),5.4,.4,wall,cx(310,356),-2.7,pz(480));
-  box(W(289,310),5.4,.4,wall,cx(289,310),-2.7,pz(358));slab(279,356,289,359,.15,-4.83,'#5b93f0');
   // main flight: 10 sloping steps from the driveway down to the Guidance Office level
-  const J=-2.8,G=J-7*.28;
+  const J=-2.8;
   const step=(x1,y1,x2,y2,top,c)=>slab(x1,y1,x2,y2,top+5.2,(top-5.2)/2,c);
   for(let k=0;k<10;k++)step(311,344+k*1.5,324,345.5+k*1.5,-(k+1)*.28,k%2?'#2f6fe0':'#5b93f0');
   for(const u of[311.3,323.7]){const len=Math.hypot(W(344,359),2.8),r=box(.15,.15,len,'#e8e8e8',px(u),-.4,cz(344,359));r.rotation.x=Math.atan(2.8/W(344,359))}
   step(311,359,324,418,J,'#5b93f0');
   // 7 steps down to the west, then flat to the gym entrance
   for(let k=0;k<7;k++)step(310-(k+1)*2,359,311-k*2,371,J-(k+1)*.28,k%2?'#2f6fe0':'#5b93f0');
-  slab(279,359,296,371,.15,G-.07,'#5b93f0');
-  box(.4,2.8,W(359,371),'#20242a',px(279)+.3,G+1.4,cz(359,371));
-  const g=new THREE.Group();g.position.set(px(279)+.7,G+3.3,cz(359,371));g.rotation.y=Math.PI/2;scene.add(g);sign('TO FCU GYM',6,1,0,0,0,g);
+  slab(279,359,296,371,.15,LOW-.07,'#5b93f0');
   // 10 steps up to Roblee Hall's second floor, then a walkway about 1 m wide
   for(let k=0;k<10;k++)step(320-k,372,321-k,378,J+(k+1)*.28,k%2?'#c9c2a8':'#e8e1cb');
   slab(308,372,311,462,.3,-.15,'#e8e1cb');
@@ -367,6 +374,37 @@ gate(-246,-22,'FCU ANNEX CAMPUS');
   // short stairs from the garden to the back of Robbins Hall's second floor
   for(let k=0;k<3;k++)t(406+k,211,407+k,219,.3,H-(k+1)*.27,k%2?'#c9c2a8':'#e8e1cb');
   t(409,211,410.5,219,.3,3.5,'#e8e1cb');box(.15,2.2,1.6,'#20242a',px(410)-.1,4.7,pz(215))}
+// South-west side: raised Suman and Petit, slopes, stairs, bridges, canteen and perimeter wall
+{const slab=(x1,y1,x2,y2,h,y,c)=>box((x2-x1)*S,h,(y2-y1)*S,c,px((x1+x2)/2),y,pz((y1+y2)/2));
+  const ramp=(x1,y1,x2,y2,ha,hb,c)=>{const q=new THREE.BufferGeometry(),a=[px(x1),ha[0],pz(y1)],b=[px(x2),ha[1],pz(y1)],d=[px(x2),hb[1],pz(y2)],e=[px(x1),hb[0],pz(y2)];
+    q.setAttribute('position',new THREE.Float32BufferAttribute([...a,...e,...d,...a,...d,...b],3));q.computeVertexNormals();scene.add(new THREE.Mesh(q,new THREE.MeshLambertMaterial({color:c,side:THREE.DoubleSide})))};
+  slab(42,282,150,349,1.5,.75,'#b9b2a0');
+  ramp(150,290,188,318,[1.55,.15],[1.55,.15],'#8d897e');               // Suman level down to the open court
+  ramp(150,320,163,353,[.15,.15],[LOW,LOW],'#8d897e');                     // beside Petit down to the gym
+  // Suman to Petit: 3 m bridge between the second floors
+  slab(98,316,104,332,.3,1.5+3.6,'#e8e1cb');for(const y of[316,331.5])slab(98,y,104,y+.5,.9,1.5+4.2,'#1747d6');
+  // Suman to Goldenberg: 1 m gap, landing with stairs down both ways
+  slab(68,348,76,350,.25,1.5,'#e8e1cb');
+  for(let k=0;k<6;k++){const h=1.5-(k+1)*.25;if(h>.05){slab(68-(k+1)*3,348,68-k*3,350,h,h/2,'#c9c2a8');slab(76+k*3,348,79+k*3,350,h,h/2,'#c9c2a8')}}
+  // Roblee second floor to Giffin, then a stair bridge down to Cantiller's second floor
+  slab(276,450,282,462,.3,-.15,'#e8e1cb');for(const y of[450,461.5])slab(276,y,282,y+.5,.9,.45,'#1747d6');
+  const low=LOW+3.6;for(let k=0;k<8;k++){const t=-(k+1)*(-low)/8;slab(180,469+k*2,186,471+k*2,.3,t-.15,k%2?'#c9c2a8':'#e8e1cb')}
+  for(const x of[180,185.6])for(let k=0;k<8;k++)slab(x,469+k*2,x+.4,471+k*2,.9,-(k+1)*(-low)/8+.45,'#1747d6');
+  // College Canteen, right side of Suman facing the Railway gate
+  slab(28,358,58,420,.2,.15,'#9aa0a6');for(const x of[29,57])for(const y of[359,389,419])box(.4,4,.4,'#dddddd',px(x),2,pz(y));
+  const r=new THREE.Mesh(roofGeo(32*S,64*S,1.6),new THREE.MeshLambertMaterial({color:'#b5432f',side:THREE.DoubleSide}));r.position.set(px(43),4,pz(389));scene.add(r);
+  for(const y of[372,389,406]){box(5,.2,1.4,'#8a6440',px(43),1.2,pz(y));box(.3,1,.3,'#555555',px(43),.6,pz(y))}
+  const c=new THREE.Group();c.position.set(px(28)-.2,3.2,pz(389));c.rotation.y=-Math.PI/2;scene.add(c);sign('COLLEGE CANTEEN',10,1.3,0,0,0,c,'#b5432f','#ffffff');
+  // wall along the empty lot, from the President's Flat round to the Railway gate
+  const W=[[358,340],[358,482],[283,482],[283,512],[87,512],[87,449],[24,449],[24,345]];
+  for(let i=1;i<W.length;i++){const[a,b]=W[i-1],[c,d]=W[i],x1=px(a),z1=pz(b),x2=px(c),z2=pz(d),L=Math.hypot(x2-x1,z2-z1);
+    const m=box(.6,7.6,L+.6,'#c4bfb2',(x1+x2)/2,-1.3,(z1+z2)/2);m.rotation.y=Math.atan2(x2-x1,z2-z1)}
+  // stairway from the CN corridor roof (Masa and Brodbeck second floor) down at Masa's side
+  for(const x of[291.6,296.4])slab(x,283,x+.3,357,.9,4.2,'#54c4c0');
+  for(let k=0;k<12;k++){const t=3.6-(k+1)*.3;slab(297,285+k*2,303,287+k*2,.3,t,'#8fdcd6')}
+  slab(294,283,303,285,.3,3.55,'#8fdcd6');
+  for(const y of[285,297,309])for(const x of[297,303])box(.25,6.4-(y-285)*.27,.25,'#54c4c0',px(x),(6.4-(y-285)*.27)/2,pz(y));
+  const sr=box(7*S,.25,Math.hypot(26*S,3.5),'#2f9e74',px(300),4.7,pz(297));sr.rotation.x=Math.atan(3.5/(26*S))}
 const groups=[],tags=[];
 const sel=document.querySelector('#go');
 B.forEach((b,i)=>{
@@ -374,7 +412,9 @@ B.forEach((b,i)=>{
   g.position.set(x,0,z);g.userData.i=i;
   rects.forEach(([cx,cz,w,d,t])=>{
     const part=new THREE.Group();part.position.set(cx,0,cz);part.rotation.y=t*Math.PI/180;g.add(part);
-    if(n!=='Centennial Building')box(w,h,d,wall,0,h/2,0,part);
+    if(n==='FCU Covered Gym'){box(w,.2,d,'#c9a27c',0,0,0,part);for(let u=-w/2+.5;u<=w/2;u+=(w-1)/8)for(const v of[-d/2+.5,d/2-.5])box(.6,h,.6,'#8f969e',u,h/2,v,part);
+      for(const u of[-w/2+.5,w/2-.5])for(const v of[-d/4,0,d/4])box(.6,h,.6,'#8f969e',u,h/2,v,part)}
+    else if(n!=='Centennial Building')box(w,h,d,wall,0,h/2,0,part);
     if(FRONT[n])FRONT[n](part,w,d,part.userData.k=g.children.length-1);
     
     const roof=new THREE.Mesh(n==='Centennial Building'?roofGeo(28,18,4):roofGeo(w+1.2,d+1.2,n==='Nursery and Kindergarten Building'?2.6:Math.min(w,d)*.22+1),new THREE.MeshLambertMaterial({color:b[10],side:THREE.DoubleSide}));
@@ -387,12 +427,15 @@ B.forEach((b,i)=>{
     if(n==='FCU Covered Gym'){const ry=h+Math.min(w,d)*.22+.6;box(w*.62,1.6,d*.14,'#9fc09a',0,ry,0,part);box(w*.66,.3,d*.18,'#b4d0ac',0,ry+.95,0,part)}
     if(n==='Petit Building'){const c=new THREE.Mesh(roofGeo(w*.55,d*.55,2.2),new THREE.MeshLambertMaterial({color:'#a8805c',side:THREE.DoubleSide}));c.position.y=h+Math.min(w,d)*.22+1-2.15;part.add(c)}
     if(n==='Technology Building'){part.remove(roof);box(w+.4,.5,d+.4,'#a9c4a0',0,h+.3,0,part)}
-    for(let k=0;k<(n==='Centennial Building'?0:h/3.6);k++){const y=k*3.6+2;
+    for(let k=0;k<(n==='Centennial Building'||n==='FCU Covered Gym'?0:h/3.6);k++){const y=k*3.6+2;
       for(let u=-w/2+2;u<w/2-1;u+=3.5){if(n!=='Centennial Building')box(1.6,1.7,.2,'#33506e',u,y,d/2+.05,part);box(1.6,1.7,.2,'#33506e',u,y,-d/2-.05,part)}
       for(let v=-d/2+2;v<d/2-1;v+=3.5){if(n!=='Senior High Building')box(.2,1.7,1.6,'#33506e',w/2+.05,y,v,part);if(!/Suman|Masa|Brodbeck/.test(n))box(.2,1.7,1.6,'#33506e',-w/2-.05,y,v,part)}
     }
   });
   if(n==='Guest House'||n==='Mini Hospital (Nursing)')g.position.y=4.4;
+  if(n==='Suman Building'||n==='Petit Building')g.position.y=1.5;
+  if(n==='FCU Covered Gym'||n==='Cantiller Building')g.position.y=LOW;
+  if(n==='Giffin Building')g.position.y=-3.6;
   scene.add(g);groups.push(g);
   const t=document.createElement('div');t.className='tag';t.textContent=n;t.onclick=()=>pick(i);document.body.appendChild(t);tags.push(t);
   sel.add(new Option(n,i));
