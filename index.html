@@ -139,9 +139,9 @@ function mapRibbon(points,width,height,color){
 // Two-part covered walk: level second-floor deck, a smoothly rounded bend, then a diagonal
 // approach into the open corridor between Petit and Suman. The green canopy is at Y=6.2 m.
 {
-  const path=[[289,288],[252,288],[211,288],[174,288],[160,288],[153,289],[146,293],[138,299],[129,306],[119,312],[109,317],[101,319]];
-  const {curve}=mapRibbon(path,3.35,5.05,'#d8cdb0');
-  mapRibbon(path,4.05,6.2,'#2f9e74');
+  const path=[[289,288],[252,288],[211,288],[174,288],[160,288],[153,289],[146,291],[139,294],[132,296],[125,298],[118,300],[111,301],[106,302],[103,306],[101,312],[101,319]];
+  const {curve}=mapRibbon(path,3.0,5.05,'#d8cdb0');
+  mapRibbon(path,3.65,6.2,'#2f9e74');
   const count=curve.getLength();
   for(let d=4;d<count-1;d+=7.5){
     const t=d/count,p=curve.getPointAt(t),tan=curve.getTangentAt(t).normalize(),side=new THREE.Vector3(-tan.z,0,tan.x).normalize();
@@ -170,15 +170,15 @@ for(let x=110;x<440;x+=18)box(3,.06,.12,'#e8e8e8',px(x),6.23,pz(277.5));
     box((x2-x1-4)*S,.08,.12,'#f3f1e9',px((x1+x2)/2),py+.13,pz(yB));
     sign(label,Math.min(7,(x2-x1)*S*.7),.55,px((x1+x2)/2),py+1.5,pz(y2-2),scene,'#ffffff','#26384b');
   };
-  parking(267,218,311,259,'PARKING AREA');
-  parking(143,218,222,259,'PARKING AREA');
-  area(226,220,262,257,'#777d83',py);
-  const shed=new THREE.Group();shed.position.set(px(244),py+.15,pz(238));scene.add(shed);
+  parking(267,227,311,268,'PARKING AREA');
+  parking(143,227,222,268,'PARKING AREA');
+  area(226,229,262,266,'#777d83',py);
+  const shed=new THREE.Group();shed.position.set(px(244),py+.15,pz(247));scene.add(shed);
   for(const x of[-8,8])for(const z of[-9,9])box(.45,3.5,.45,'#a8b1b7',x,1.75,z,shed);
   box(18,.28,20,'#d4d7d8',0,3.55,0,shed);
   const shedRoof=new THREE.Mesh(roofGeo(18,20,1.3),new THREE.MeshLambertMaterial({color:'#7b8a91',side:THREE.DoubleSide}));shedRoof.position.y=3.72;shed.add(shedRoof);
   sign('SHED / PARKING',8,.65,0,2.75,10.2,shed,'#ffffff','#26384b');
-  mapRibbon([[143,241],[132,242],[123,246],[116,252]],5.2,6.1,'#4b4f57');
+  mapRibbon([[143,250],[132,252],[123,256],[116,261]],5.2,6.1,'#4b4f57');
 }
 for(let x=330;x<420;x+=14)tree(px(x),pz(130));
 [[135,405],[135,430],[370,372],[420,372],[440,390],[455,405]].forEach(([x,y])=>tree(px(x),pz(y)));
@@ -604,7 +604,6 @@ gate(-246,-22,'FCU ANNEX CAMPUS');
   // It deliberately does not run through Suman or behind the Emmanuel Gate.
   const W=[[358,340],[358,345],[358,358],[358,482],[283,482],[283,512],[87,512],[87,449],[118,449],[42,449],[42,267],[61,267]];
   for(let i=1;i<W.length;i++){
-    if(i===2)continue;
     const[a,b]=W[i-1],[c,d]=W[i],x1=px(a),z1=pz(b),x2=px(c),z2=pz(d),dx=x2-x1,dz=z2-z1,L=Math.hypot(dx,dz);
     if(L<.01)continue;
     const angle=Math.atan2(dx,dz),count=Math.max(1,Math.ceil(L/6.5)),span=L/count,ux=dx/L,uz=dz/L;
@@ -756,7 +755,7 @@ function focusCampusTop(){
 function focusCampusAngle(){
   const target=new THREE.Vector3(px(178),4,pz(335));
   cam.up.set(0,1,0);ctl.target.copy(target);
-  cam.position.set(target.x+22,target.y+108,target.z-160);
+  cam.position.set(target.x+22,target.y+95,target.z-95);
   fly=null;info.style.display='none';ctl.enabled=true;ctl.update();
 }
 $('#campus').onclick=()=>{info.style.display='none';show(!annexView)};
