@@ -359,9 +359,7 @@ function gate(x,z,name,rotationY=0,parent=scene){const g=new THREE.Group();g.pos
   const r=new THREE.Mesh(new THREE.CylinderGeometry(3.4,3.4,9,20,1,true,0,Math.PI),new THREE.MeshLambertMaterial({color:'#4fbfae',side:THREE.DoubleSide}));r.rotation.z=Math.PI/2;r.scale.x=.7;r.position.set(0,4.6,0);g.add(r);
   for(const u of[-4.5,4.5])for(const v of[-3.3,3.3])box(.8,4.6,.8,'#7fd0c4',u,2.3,v,g);
   label3d(name,11,-4.7,7.8,0,-Math.PI/2,g);parent.add(g)}
-// Suman's gate is anchored to the building's lower-left corner and shares its 90-degree counterclockwise rotation.
-{const sumanGateAnchor=new THREE.Group();sumanGateAnchor.position.set(px(72),0,pz(317));sumanGateAnchor.rotation.y=Math.PI*1.5;scene.add(sumanGateAnchor);
-  gate(14.3,20.35,'FCU GATE (EMMANUEL)',0,sumanGateAnchor)}
+// The Emmanuel gate is attached directly to Suman after its building group is created.
 for(let i=0;i<25;i++)box(.55,.3+i*.01,4,i%2?'#8b8b86':'#a9a9a2',-178+i*1.2,.3,pz(272));
 for(let i=0;i<14;i++)box(1,.3,4,i%2?'#8b8b86':'#a9a9a2',-178+i*2.1,.3,pz(285));
 for(let i=0;i<=20;i++)box(.2,1.4,.2,'#2f9ec4',-178+i*1.45,.9,(pz(272)+pz(285))/2);
@@ -521,7 +519,7 @@ const groups=[],tags=[];
 const sel=document.querySelector('#go');
 B.forEach((b,i)=>{
   const [n,x,z,rects,,f,known,wall]=b,g=new THREE.Group(),h=n==='Masa Building'?10.8:(n==='Roblee Hall'?1:f)*3.6;
-  g.position.set(x,0,z);if(n==='Senior High Building')g.rotation.y=Math.PI;if(n==='Suman Building')g.rotation.y=Math.PI*1.5;g.userData.i=i;
+  g.position.set(x,0,z);if(n==='Senior High Building')g.rotation.y=Math.PI;if(n==='Suman Building')g.rotation.y=Math.PI+Math.PI/2;g.userData.i=i;
   rects.forEach(([cx,cz,w,d,t])=>{
     const part=new THREE.Group();part.position.set(cx,0,cz);part.rotation.y=t*Math.PI/180;g.add(part);
     if(n==='FCU Covered Gym'){box(w,.2,d,'#c9a27c',0,0,0,part);for(let u=-w/2+.5;u<=w/2;u+=(w-1)/8)for(const v of[-d/2+.5,d/2-.5])box(.6,h,.6,'#8f969e',u,h/2,v,part);
@@ -552,6 +550,14 @@ B.forEach((b,i)=>{
   const t=document.createElement('div');t.className='tag';t.textContent=n;t.onclick=()=>pick(i);document.body.appendChild(t);tags.push(t);
   sel.add(new Option(n,i));
 });
+
+// Attach Emmanuel gate directly to Suman so it inherits the same rotation and position.
+// Local placement puts the gate flush against Suman's rotated lower-left corner.
+{
+  const sumanIndex=B.findIndex(b=>b[0]==='Suman Building');
+  if(sumanIndex<0||!groups[sumanIndex])throw new Error('Suman Building group was not created.');
+  gate(14.3,20.35,'FCU GATE (EMMANUEL)',0,groups[sumanIndex]);
+}
 
 let current=null,arranging=false,fly=null;
 const info=document.querySelector('#info'),body=document.querySelector('#body');
