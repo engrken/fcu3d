@@ -61,6 +61,10 @@
 - Added the driveway behind Masa, the three-table waiting shed behind block-letter FCU, Petit signs and ramp railing, the historical landmark and the blue College Canteen.
 - The curved descent now starts south of the covered walk.
 
+## 2026-12-28 (Masa, Petit and gym photos)
+- The covered walk again reaches Masa's second floor (Y=3.6), ramping up from the WALK RIGHT arch; added the MIS Office, VP Admin Office, the driveway stair and the second-floor walkway to Brodbeck and Roblee.
+- Added Petit's open-court side (University Enterprise Office, P.E. Room, University Chapel) and the gym's arched sides, painted court, stage, seal and hoops.
+
 ## Next development cycle: OpenStreetMap integration
 
 **Status:** Planned — not yet implemented.
