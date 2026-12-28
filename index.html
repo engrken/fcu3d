@@ -354,7 +354,6 @@ function masa(p,w,d){
     for(let x=-L/2;x<=L/2;x+=.9)box(.14,1.1,.14,'#dff6f3',x,y+.8,1.78,front);
   }
   box(L+.4,.5,2.4,aqua,0,top+.2,1,front);
-  sign('COLLEGE OF NURSING',Math.min(10,L*.6),.9,0,top-1.4,1.95,front,aqua,'#ffffff');
 
   // Driveway-facing second-floor hall landing and entrance.
   box(1.7,.28,stairWidth+1,aqua,-w/2-.8,ground,stairZ,p);
@@ -526,11 +525,10 @@ gate(-246,-22,'FCU ANNEX CAMPUS');
   }
 }
 // Main campus volleyball court: FCU marker, flagpole and parked cars
-{const g=new THREE.Group();g.position.set(px(229),0,pz(301));scene.add(g);const L=(x,y,w,h)=>{box(w+.24,h+.24,.4,'#eef6f8',x,y,-.06,g);box(w,h,.5,'#1f7fa8',x,y,.05,g)};
+{const g=new THREE.Group();g.position.set(px(249),1.38,pz(317));g.rotation.y=-Math.PI/2;scene.add(g);const L=(x,y,w,h)=>{box(w+.24,h+.24,.4,'#eef6f8',x,y,-.06,g);box(w,h,.5,'#2a9be0',x,y,.05,g)};
   L(-3.9,1.6,.8,3);L(-3,2.7,1.2,.8);L(-3.15,1.65,.9,.6);
   L(-1,1.6,.8,3);L(.1,2.7,1.6,.8);L(.1,.5,1.6,.8);
   L(2.2,1.6,.8,3);L(4,1.6,.8,3);L(3.1,.5,1.2,.8);
-  box(.25,12,.25,'#eeeeee',7,6,0,g);box(2.4,1.4,.1,'#1d46c4',8.3,11.2,0,g);
   [[-.5,-.5],[.5,-.5],[-.5,.5],[.5,.5]].forEach(([a,b])=>box(.12,2.4,.12,'#eeeeee',px(197)+a,1.2,pz(327.5)+b));box(1.3,.18,1.3,'#eeeeee',px(197),2.4,pz(327.5));box(.08,1.8,.08,'#999999',px(197),3.4,pz(327.5));box(1.9,.14,1.9,'#2e8b7a',px(197),4.35,pz(327.5));
   [[198,309],[198,346],[243,346]].forEach(([x,y])=>{box(.22,7,.22,'#8d9296',px(x),3.5,pz(y));box(1.1,.35,.5,'#f3f1d8',px(x),7.1,pz(y))})}
 // Removed the extra elevated corridor behind Masa at the user's request.
@@ -710,21 +708,41 @@ for(const y of[322,338]){box(2.6,.8,2.6,'#4fd0bc',px(166),.4,pz(y));tree(px(166)
   // palms along the open-court edge
   for(let x=164;x<=240;x+=17){if(Math.abs(x-224)<10)continue;const X=px(x),Z=pz(350.5);box(.35,8,.35,'#8d8577',X,4,Z);for(let a=0;a<6;a++){const l=box(2.6,.08,.55,'#5f9a3f',X+Math.cos(a)*1.1,8,Z-Math.sin(a)*1.1);l.rotation.y=a;l.rotation.z=-.3*Math.cos(a)}}
 }
-// Masa and Brodbeck court faces: raised planter, banners, zigzag stair, names
-{const X=px(249);
-  box(2.2,1.2,pz(336)-pz(303),'#2e8b7a',X,.6,(pz(303)+pz(336))/2);box(2.4,.18,pz(336)-pz(303),'#dcd8cc',X,1.29,(pz(303)+pz(336))/2);
-  for(let y=305;y<=334;y+=5.5){const b=new THREE.Mesh(new THREE.SphereGeometry(.65,8,6),mat('#3f7d3a'));b.position.set(X,1.85,pz(y));scene.add(b)}
-  for(let i=0;i<3;i++)box(.5,1.2-i*.4,1.6,'#c9c5b8',X-1.35-i*.5,(1.2-i*.4)/2,pz(304.5));
-  [['CAS','#7a1f2b'],['CBA','#c9a227'],['CCS','#444444'],['CCJE','#5a1a6b'],['COE','#b3541e'],['CHTM','#1f6f4a'],['CN','#2e7d32'],['CTE','#1e4fa8']].forEach(([t,c],i)=>sign(t,1.5,1,X-1.14,.7,pz(307+i*3.6),scene,c,'#ffffff').rotation.y=-Math.PI/2);
-  const fx=px(255)-.35;
-  sign('MASA',4.5,1.1,fx,4.45,pz(314),scene,'#f4efe2','#7a1f2b').rotation.y=-Math.PI/2;
-  const xa=fx-2.3,xb=fx-.8,flight=(x,z0,z1,y0,y1)=>{const n=10;for(let i=0;i<n;i++){const t=(i+.5)/n;box(1.4,.22,Math.abs(z1-z0)/n+.08,'#d8d4c6',x,y0+(y1-y0)*(i+1)/n-.11,z0+(z1-z0)*t)}
-    const rl=box(.1,.1,Math.hypot(z1-z0,y1-y0),'#2e8b7a',x+(x<fx-1.5?-.7:.7),(y0+y1)/2+1,(z0+z1)/2);rl.rotation.x=-Math.atan2(y1-y0,z1-z0)};
-  const za=pz(354),zb=pz(339),land=(y,z,x2=xb+.7)=>box(x2-(xa-.7),.22,1.6,'#d8d4c6',(x2+xa-.7)/2,y-.11,z);
-  flight(xa,za,zb,0,1.8);land(1.8,zb-.75);flight(xb,zb,za,1.8,3.6);land(3.6,za+.75,px(255.3));
-  flight(xa,za,zb,3.6,5.4);land(5.4,zb-.75);flight(xb,zb,za,5.4,7.2);land(7.2,za+.75,px(262)-1.6);
-  for(const z of[zb-1.4,za+1.4])box(.2,7.2,.2,'#2e8b7a',xa-.6,3.6,z);
+// Masa and Brodbeck court faces (from site photos): planter with the FCU letters, solid switchback stair, names
+{const X=px(249),z0=pz(303),z1=pz(330);
+  box(2.2,1.2,z1-z0,'#57cdb0',X,.6,(z0+z1)/2);box(2.4,.18,z1-z0,'#dcd8cc',X,1.29,(z0+z1)/2);
+  for(let y=304;y<=329;y+=3.6){const b=new THREE.Mesh(new THREE.IcosahedronGeometry(.55,0),mat(y%2?'#4f8a35':'#3f7d3a'));b.position.set(X+.6,1.75,pz(y));scene.add(b)}
+  for(const y of[303.8,329]){box(.45,8,.45,'#6b5a40',X+.6,5,pz(y));for(const[dy,r]of[[9,1.7],[10.6,1.2]]){const c=new THREE.Mesh(new THREE.IcosahedronGeometry(r,0),mat('#3f8a45'));c.position.set(X+.6,dy,pz(y));scene.add(c)}}
+  const fx=px(255)-.35,teal='#57cdb0',dark='#3fae92';
+  sign('MASA',4.5,1.1,fx,5.6,pz(314),scene,'#f4efe2','#7a1f2b').rotation.y=-Math.PI/2;
+  sign('COLLEGE OF NURSING',4.4,.55,px(262)-1.9,6.7,pz(352),scene,'#e8f4ee','#1f4d38').rotation.y=-Math.PI/2;
+  const xa=fx-1.8,xb=fx-.45,za=pz(331),zb=pz(349);
+  const flight=(x,u,v,y0,y1,side)=>{const n=10,a=-Math.atan2(y1-y0,v-u),L=Math.hypot(v-u,y1-y0);
+    for(let i=0;i<n;i++)box(1.3,.24,Math.abs(v-u)/n+.06,'#d8d4c6',x,y0+(y1-y0)*(i+1)/n-.12,u+(v-u)*(i+.5)/n);
+    for(const[off,h,w,c]of[[-.3,.45,1.34,dark],[.55,.95,.16,teal]]){const m=box(w,h,L,c,off<0?x:x+side*.68,(y0+y1)/2+off,(u+v)/2);m.rotation.x=a}};
+  const land=(y,z,x2=xb+.65)=>{const l=xa-.65;box(x2-l,.28,1.7,'#d8d4c6',(x2+l)/2,y-.14,z);box(.16,.95,1.7,teal,l,y+.45,z)};
+  box(2.7,1.2,1.7,teal,(xa+xb)/2,.6,za-.85);land(1.2,za-.85);
+  for(let i=0;i<4;i++)box(.45,1.2-i*.3,1.5,'#c9c5b8',xa-.9-i*.45,(1.2-i*.3)/2,za-.85);
+  flight(xa,za,zb,1.2,2.4,-1);land(2.4,zb+.85);
+  flight(xb,zb,za,2.4,3.6,1);land(3.6,za-.85,px(255.3));
+  flight(xa,za,zb,3.6,5.4,-1);land(5.4,zb+.85);
+  flight(xb,zb,za,5.4,7.2,1);land(7.2,za-.85,px(262)-1.6);
+  for(const z of[za-1.6,zb+1.6])box(.3,7.2,.3,dark,xa-.5,3.6,z);
 }
+// Roblee Hall's two-floor hallway facing the gym: laboratories below, second floor linked to the Brodbeck walkway
+{const fx=px(281),a=pz(372),b=pz(478),L=b-a,c=(a+b)/2,teal='#8fd0bd',col='#3fae92';
+  for(const y of[-.12,3.6])box(1.3,.24,L,'#d8d4c6',fx-.65,y,c);
+  for(let z=a;z<=b+.1;z+=L/6)box(.35,8.4,.35,col,fx-1.2,-.6,z);
+  for(const h of[.55,1.05])box(.1,.12,L,teal,fx-1.25,h,c);for(let z=a;z<b;z+=.9)box(.1,1,.1,teal,fx-1.25,.5,z);
+  for(let i=0;i<6;i++){const z=a+L*(i+.5)/6;for(const y of[1.45,-3.2]){box(.16,1.6,2.4,'#2a3a40',fx-.08,y,z-1.4);box(.16,2.4,1.2,'#1d5a4a',fx-.08,y-.4,z+1.8)}}
+  [['ROBLEE HALL',6,3.1,c],['SCIENCE LABORATORY',9,-1.1,pz(405)],['PHYSICS ROOM',6,-1.1,pz(440)]].forEach(([t,w,y,z])=>sign(t,w,.75,fx-1.36,y,z,scene,'#f4f4ee','#1f4d38').rotation.y=-Math.PI/2);
+  for(let k=0;k<12;k++){const h=3.6*(12-k)/12;box(1.2,.24,.75,k%2?'#c9c2a8':'#e8e1cb',fx-.65,h-.12,pz(376)+k*.7)}}
+// Arches across the Roblee end of the gym
+{const Z1=pz(353),Z2=pz(441),D=Z2-Z1,n=4,bw=D/n,o=new THREE.Group();o.position.set(px(279)-1.7,LOW,Z2);o.rotation.y=Math.PI/2;scene.add(o);
+  const sh=new THREE.Shape();sh.moveTo(0,7);sh.lineTo(D,7);sh.lineTo(D,10.8);sh.lineTo(0,10.8);sh.lineTo(0,7);
+  for(let i=0;i<n;i++){const a=i*bw+.6,b=(i+1)*bw-.6,h=new THREE.Path();h.moveTo(a,7.01);h.quadraticCurveTo((a+b)/2,12.4,b,7.01);h.lineTo(a,7.01);sh.holes.push(h)}
+  o.add(new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:.25,bevelEnabled:false}),mat('#e8e4cc')));
+  for(let i=0;i<=n;i++)box(.55,10.8,.55,'#4fae80',i*bw,5.4,.12,o)}
 
 // South-west side: raised Suman and Petit, slopes, stairs, bridges, canteen and perimeter wall
 {const slab=(x1,y1,x2,y2,h,y,c)=>box((x2-x1)*S,h,(y2-y1)*S,c,px((x1+x2)/2),y,pz((y1+y2)/2));
