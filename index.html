@@ -152,27 +152,60 @@ function mapSlopeRibbon(points,width,startHeight,endHeight,color){
   mesh.receiveShadow=true;scene.add(mesh);
   return {curve,mesh};
 }
-// Two-part covered walk: level second-floor deck, a smoothly rounded bend, then a diagonal
-// approach into the open corridor between Petit and Suman. The green canopy is at Y=6.2 m.
+// Covered walk from Masa (from site photos): ground-level walk under a rounded green roof,
+// an arched entry at its west end, then a tall sloping truss canopy over the driveway to Petit and Suman.
 {
-  const path=[[289,288],[252,288],[211,288],[174,288],[160,288],[153,289],[146,291],[139,294],[132,296],[125,298],[118,300],[111,301],[106,302],[103,306],[101,312],[101,319]];
-  const {curve}=mapRibbon(path,3.0,5.05,'#d8cdb0');
-  mapRibbon(path,3.65,6.2,'#2f9e74');
-  const count=curve.getLength();
-  for(let d=4;d<count-1;d+=7.5){
-    const t=d/count,p=curve.getPointAt(t),tan=curve.getTangentAt(t).normalize(),side=new THREE.Vector3(-tan.z,0,tan.x).normalize();
-    for(const signSide of[-1,1]){
-      const x=p.x+side.x*2.02*signSide,z=p.z+side.z*2.02*signSide;
-      box(.28,6.2,.28,'#8fa59a',x,3.1,z);
-      box(.32,.18,.32,'#d7d2c5',x,6.18,z);
-    }
-  }
-  const edgeRails=(offset)=>{const pts=[];for(let i=0;i<=32;i++){const t=i/32,p=curve.getPointAt(t),tan=curve.getTangentAt(t).normalize(),side=new THREE.Vector3(-tan.z,0,tan.x).normalize();pts.push(new THREE.Vector3(p.x+side.x*offset,5.72,p.z+side.z*offset))}
-    const g=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),48,.055,6,false);scene.add(new THREE.Mesh(g,mat('#e8f1ed')))};
-  edgeRails(1.62);edgeRails(-1.62);
+  const F=1.55,fill=(x1,y1,x2,y2,c)=>box((x2-x1)*S,F,(y2-y1)*S,c,px((x1+x2)/2),F/2,pz((y1+y2)/2));
+  fill(150,268,262,292,'#b9b2a0');fill(262,268,292,292,'#b9b2a0');
+  const path=[[289,287],[252,287],[211,287],[174,288],[152,290]];
+  const {curve}=mapRibbon(path,3.0,F+.04,'#d8cdb0'),len=curve.getLength(),N=60,R=1.9,eave=F+3.1;
+  const pos=[],idx=[],sideAt=t=>{const d=curve.getTangentAt(t).normalize();return new THREE.Vector3(-d.z,0,d.x)};
+  for(let i=0;i<=N;i++){const t=i/N,p=curve.getPointAt(t),n=sideAt(t);
+    for(let k=0;k<=10;k++){const a=Math.PI*k/10;pos.push(p.x+n.x*R*Math.cos(a),eave+1.25*Math.sin(a),p.z+n.z*R*Math.cos(a))}}
+  for(let i=0;i<N;i++)for(let k=0;k<10;k++){const a=i*11+k,b=a+11;idx.push(a,b,a+1,b,b+1,a+1)}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();
+  scene.add(new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:'#2f7d58',side:THREE.DoubleSide})));
+  for(let d=1;d<len;d+=4){const t=d/len,p=curve.getPointAt(t),n=sideAt(t);
+    for(const v of[-1.75,1.75])box(.18,3.1,.18,'#2fa796',p.x+n.x*v,F+1.55,p.z+n.z*v)}
+  // arched entry, facing west
+  {const t=1,p=curve.getPointAt(t),d=curve.getTangentAt(t),o=new THREE.Group();o.position.set(p.x,F,p.z);o.rotation.y=Math.atan2(d.x,d.z);scene.add(o);
+    const sh=new THREE.Shape();sh.moveTo(-2.2,0);sh.lineTo(2.2,0);sh.lineTo(2.2,6.2);sh.lineTo(-2.2,6.2);sh.lineTo(-2.2,0);
+    const hole=new THREE.Path();hole.moveTo(-1.55,0);hole.lineTo(-1.55,2.6);hole.absarc(0,2.6,1.55,Math.PI,0,true);hole.lineTo(1.55,0);sh.holes.push(hole);
+    o.add(new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:.25,bevelEnabled:false}),mat('#d9dcd4')));
+    for(const y of[4.6,5.4])box(4.45,.1,.34,'#2f7d68',0,y,.13,o);
+    for(const u of[-2.2,0,2.2])box(.12,1.7,.34,'#2f7d68',u,5.35,.13,o);
+    const tag=new THREE.Group();tag.position.set(0,4.35,.3);o.add(tag);sign('WALK RIGHT',1.4,.32,0,0,0,tag,'#f4e58a','#17202a')}
+  // tall truss canopy, high at the entry and sloping down to the Petit / Suman passage
+  {const A=[px(152),7.9,pz(290)],B2=[px(128),7.2,pz(299)],C=[px(101),6.3,pz(314)],W=2.6;
+    const beam=(a,b,t,c)=>{const u=new THREE.Vector3(...a),v=new THREE.Vector3(...b),m=box(t,t,u.distanceTo(v),c,0,0,0);m.position.copy(u).add(v).multiplyScalar(.5);m.lookAt(v);return m};
+    for(const[a,b]of[[A,B2],[B2,C]]){
+      const dx=b[0]-a[0],dz=b[2]-a[2],L=Math.hypot(dx,dz),nx=-dz/L*W,nz=dx/L*W,at=(q,k,dy=0)=>[a[0]+dx*q+nx*k,a[1]+(b[1]-a[1])*q+dy,a[2]+dz*q+nz*k];
+      const r=new THREE.BufferGeometry();r.setAttribute('position',new THREE.Float32BufferAttribute([...at(0,1),...at(0,-1),...at(1,-1),...at(0,1),...at(1,-1),...at(1,1)],3));r.computeVertexNormals();
+      scene.add(new THREE.Mesh(r,new THREE.MeshLambertMaterial({color:'#5e8f87',side:THREE.DoubleSide})));
+      for(const k of[-.95,.95]){beam(at(0,k,-.15),at(1,k,-.15),.12,'#2f8f80');beam(at(0,k,-.8),at(1,k,-.8),.12,'#2f8f80');
+        for(let q=0;q<8;q++){beam(at(q/8,k,-.8),at((q+.5)/8,k,-.15),.07,'#2f8f80');beam(at((q+.5)/8,k,-.15),at((q+1)/8,k,-.8),.07,'#2f8f80')}
+        for(const q of[0,1]){const t=at(q,k,-.8),base=1.5;box(.22,t[1]-base,.22,'#2fa796',t[0],(t[1]+base)/2,t[2])}}}}
+  // balustrade on the court side of the walk
+  for(let x=189;x<=249;x+=1.6)box(.16,.8,.16,'#7fd0c4',px(x),F+.45,pz(291.6));
+  box(60*S,.16,.3,'#7fd0c4',px(219),F+.9,pz(291.6));
+  // stair from the walk up to Masa's second floor, beside the building
+  for(let k=0;k<9;k++){const h=(3.6-F)*(k+1)/9;box(12*S/9,h,1.8,k%2?'#c9c2a8':'#e8e1cb',px(250+(k+.5)*12/9),F+h/2,pz(294))}
+  box(12*S,F,1.8,'#b9b2a0',px(256),F/2,pz(294));
+  // driveway behind Masa, above the walk, with painted stone edging
+  box(96*S,.12,13*S,'#8f8b82',px(244),F+.07,pz(275.5));
+  for(let x=197,k=0;x<=291;x+=1.5,k++){const m=new THREE.Mesh(new THREE.SphereGeometry(.34,8,6),mat(['#6b6fa8','#c9b04a','#4f8a6a','#a8564a'][k%4]));m.position.set(px(x),F+.2,pz(282.6));scene.add(m)}
+  for(const x of[199,218,237,256,275])tree(px(x),pz(266));
+}
+// Waiting shed with three tables, behind the FCU letters at open-court level
+{const x1=212,x2=258,y=296.2,w=(x2-x1)*S,g=new THREE.Group();g.position.set(px((x1+x2)/2),0,pz(y));scene.add(g);
+  box(w,.2,4.2,'#b9b2a0',0,.1,0,g);
+  for(let i=0;i<=4;i++)for(const z of[-1.7,1.7])box(.2,3,.2,'#2f8f80',-w/2+.2+i*(w-.4)/4,1.6,z,g);
+  const r=new THREE.Mesh(new THREE.CylinderGeometry(2.4,2.4,w+.6,20,1,true,0,Math.PI),new THREE.MeshLambertMaterial({color:'#2f6b4f',side:THREE.DoubleSide}));r.rotation.z=Math.PI/2;r.scale.x=.36;r.position.y=3.05;g.add(r);
+  box(w+.6,.28,.12,'#7fd0c4',0,3,2.4,g);
+  for(const u of[-w/3,0,w/3]){box(3,.16,1.2,'#8a6440',u,1.05,0,g);box(.18,.9,.18,'#55504a',u,.6,0,g);for(const v of[-1,1])box(3,.14,.4,'#6b5138',u,.68,v,g)}
 }
 // Smooth pedestrian descent begins at the former car-exit location and reaches the FCU Covered Gym.
-mapSlopeRibbon([[118,244],[150,260],[178,278],[202,298],[215,325],[224,353]],7.8,1.55,LOW,'#8d897e');
+mapSlopeRibbon([[156,302],[182,305],[198,316],[212,336],[224,353]],7.8,1.55,LOW,'#8d897e');
 // Roadside parking pads, shed and their short access spur are intentionally removed.
 for(let x=330;x<420;x+=14)tree(px(x),pz(130));
 [[135,405],[135,430],[370,372],[420,372],[440,390],[455,405]].forEach(([x,y])=>tree(px(x),pz(y)));
@@ -467,7 +500,10 @@ gate(-246,-22,'FCU ANNEX CAMPUS');
   }
 }
 // Main campus volleyball court: FCU marker, flagpole and parked cars
-{const g=new THREE.Group();g.position.set(px(229),0,pz(301));scene.add(g);sign('FCU',9,3.6,0,2.4,0,g,'#dbeef7','#1d46c4');
+{const g=new THREE.Group();g.position.set(px(229),0,pz(301));scene.add(g);const L=(x,y,w,h)=>{box(w+.24,h+.24,.4,'#eef6f8',x,y,-.06,g);box(w,h,.5,'#1f7fa8',x,y,.05,g)};
+  L(-3.9,1.6,.8,3);L(-3,2.7,1.2,.8);L(-3.15,1.65,.9,.6);
+  L(-1,1.6,.8,3);L(.1,2.7,1.6,.8);L(.1,.5,1.6,.8);
+  L(2.2,1.6,.8,3);L(4,1.6,.8,3);L(3.1,.5,1.2,.8);
   box(.25,12,.25,'#eeeeee',7,6,0,g);box(2.4,1.4,.1,'#1d46c4',8.3,11.2,0,g);
   [['#e8e8e8',215,338],['#b3332c',228,339],['#b9bec4',241,338],['#2b4a8f',243,316]].forEach(([c,x,y])=>{box(3,1.3,5.4,c,px(x),1.1,pz(y));box(2.6,1,2.8,'#2a3138',px(x),2.2,pz(y))})}
 // Removed the extra elevated corridor behind Masa at the user's request.
@@ -589,6 +625,10 @@ gate(-246,-22,'FCU ANNEX CAMPUS');
   // The direct car-exit-to-Gym slope is a continuous curved ribbon (defined above), with no railings.
   // Retain the separate transverse slope from Petit toward the Open Court, also without railings.
   ramp(150,296,188,316,[1.55,.15],[1.55,.15],'#a39a89');
+  {const q=new THREE.Group();q.position.set(px(126.5),1.5,pz(304)-.3);q.rotation.y=Math.PI;scene.add(q);
+    sign('COLLEGE OF ARTS & SCIENCES',15,1.1,0,3.2,0,q,'#f6f6f2','#14245c');sign('PETIT',3.6,.7,0,2.2,0,q,'#f6f6f2','#14245c')}
+  for(let x=122;x<=188;x+=6){const h=x<=150?1.5:1.55-(x-150)/38*1.4;box(.14,1.1,.14,'#8c3b32',px(x),h+.55,pz(302.6));
+    if(x<188){const nx=x+6,h2=nx<=150?1.5:1.55-(nx-150)/38*1.4,l=box(Math.hypot(6*S,h-h2),.12,.12,'#8c3b32',px(x+3),(h+h2)/2+1.1,pz(302.6));l.rotation.z=-Math.atan2(h-h2,6*S)}}
   // Clear, open hallway between Suman's outer wall and Petit's inner wall.
   // The 3.3 m gap is paved at second-floor level and the diagonal covered walk terminates here.
   slab(98,296,104,349,.28,5.05,'#d8cdb0');
@@ -682,13 +722,15 @@ B.forEach((b,i)=>{
   landmark.position.set(facadeX-2,0,-19.5);
   groups[sumanIndex].add(landmark);
   box(4,.3,9,'#b9b2a0',0,.15,0,landmark);
-  box(2.3,.5,2.0,'#d5d0c4',-.1,.55,0,landmark);
-  box(1.45,2.45,1.35,'#78b8b1',-.1,2.0,0,landmark);
-  box(2.0,.24,1.85,'#d5d0c4',-.1,3.35,0,landmark);
-  const landmarkPlaque=new THREE.Group();
-  landmarkPlaque.position.set(-2.05,2.35,0);landmarkPlaque.rotation.y=-Math.PI/2;landmark.add(landmarkPlaque);
-  sign('LANDMARK',4.4,.62,0,0,0,landmarkPlaque,'#ffffff','#164b60');
-
+  box(1.6,.5,5.4,'#26262b',.2,.55,0,landmark);
+  for(const k of[-1,1]){const m=box(.5,3,2.5,'#1b1b20',.4,2.3,k*1.25,landmark);m.rotation.y=k*.08}
+  const disc=new THREE.Mesh(new THREE.CircleGeometry(.85,40),new THREE.MeshBasicMaterial({map:SEAL}));disc.rotation.y=-Math.PI/2;disc.position.set(-.02,2.4,-1.25);landmark.add(disc);
+  const plaque=new THREE.Group();plaque.position.set(-.02,2.4,1.25);plaque.rotation.y=-Math.PI/2;landmark.add(plaque);
+  sign('FILAMER CHRISTIAN UNIVERSITY',1.9,.3,0,.7,0,plaque,'#17171b','#e8e4d8');sign('HISTORICAL LANDMARK',1.9,.3,0,.25,0,plaque,'#17171b','#e8e4d8');sign('FOUNDED 1904',1.6,.3,0,-.2,0,plaque,'#17171b','#e8e4d8');
+  for(const x of[-1.5,1.6])for(const z of[-3.8,3.8])box(.18,4,.18,'#efe9da',x,2.2,z,landmark);
+  for(let k=0;k<16;k++){const z=-4.4+(k+.5)*.55,y=4.35+.55*Math.cos(z/4.4*Math.PI/2)+.18*Math.sin(z*1.9),m=box(3.8,.12,.6,'#e9e6da',0,y,z,landmark);m.rotation.x=(.55*Math.sin(z/4.4*Math.PI/2)*.36-.34*Math.cos(z*1.9))}
+  for(const z of[-3.2,0,3.2]){box(.14,1.1,.14,'#c9ccd2',-1.9,.85,z,landmark);if(z<3)box(.07,.07,3.2,'#d8b431',-1.9,1.2,z+1.6,landmark)}
+  for(const z of[-4,-3,3,4]){box(.6,.5,.6,'#a5533a',-.6,.55,z,landmark);const m=new THREE.Mesh(new THREE.IcosahedronGeometry(.6,0),mat(z%2?'#7a3f5c':'#5f9448'));m.position.set(-.6,1.25,z);landmark.add(m)}
   // Small oval feature centered in front of the Landmark, separated by a 0.4 m gap.
   const oval=new THREE.Group();oval.position.set(facadeX-5.5,0,-19.5);groups[sumanIndex].add(oval);
   const ovalRim=new THREE.Mesh(new THREE.CylinderGeometry(1,1,.22,48),mat('#a99f8d'));
@@ -705,18 +747,11 @@ B.forEach((b,i)=>{
   groups[sumanIndex].add(canteen);
   const cw=10,cd=12;
   box(cw,.22,cd,'#b9b2a0',0,.12,0,canteen);
-  for(const z of[-cd/2,0,cd/2])for(const x of[-cw/2,cw/2])box(.65,3.55,.65,'#d5d0c4',x,1.775,z,canteen);
-  for(const z of[-cd/2,cd/2])for(let x=-cw/2+3;x<cw/2;x+=3)box(.45,3.5,.45,'#c4bfb2',x,1.75,z,canteen);
-  for(const x of[-cw/2,cw/2])box(.45,3.5,cd,'#c4bfb2',x,1.75,0,canteen);
-  for(const z of[-cd/2,cd/2])box(cw,.28,.55,'#d5d0c4',0,3.5,z,canteen);
-  for(const x of[-cw/2,cw/2])box(.55,.28,cd,'#d5d0c4',x,3.5,0,canteen);
-  const canteenRoof=new THREE.Mesh(roofGeo(cw,cd,1.2),new THREE.MeshLambertMaterial({color:'#b5432f',side:THREE.DoubleSide}));
-  canteenRoof.position.y=3.65;canteenRoof.castShadow=true;canteen.add(canteenRoof);
-  box(1.2,1.3,8,'#8a6440',-3.6,1.15,0,canteen);
-  for(const z of[-3.5,0,3.5]){
-    box(1.0,.18,3,'#8a6440',1.0,1.25,z,canteen);
-    for(const x of[-.8,3.8])box(.4,.18,.9,'#6b5138',x,1.05,z,canteen);
-  }
+  box(cw-.4,1.5,cd-.4,'#2a4f9a',0,.95,0,canteen);box(cw-.6,2,cd-.6,'#1d2430',0,2.7,0,canteen);
+  for(const x of[-cw/2+.2,cw/2-.2])for(const z of[-cd/2+.2,-cd/6,cd/6,cd/2-.2])box(.45,3.9,.45,'#eef0ea',x,2.05,z,canteen);
+  for(const z of[-cd/2+.2,cd/2-.2])for(const x of[-cw/6,cw/6])box(.45,3.9,.45,'#eef0ea',x,2.05,z,canteen);
+  box(cw+.3,.35,cd+.3,'#eef0ea',0,4,0,canteen);box(cw+1,.45,cd+1,'#27407a',0,4.4,0,canteen);
+  box(.12,.12,cd,'#1b1b1f',-cw/2-.9,1.3,0,canteen);for(let z=-cd/2;z<=cd/2;z+=2)box(.1,1.1,.1,'#1b1b1f',-cw/2-.9,.75,z,canteen);
   const canteenPlaque=new THREE.Group();
   canteenPlaque.position.set(-cw/2-.08,2.75,0);canteenPlaque.rotation.y=-Math.PI/2;canteen.add(canteenPlaque);
   sign('COLLEGE CANTEEN',8.6,.85,0,0,0,canteenPlaque,'#ffffff','#b5432f');

@@ -56,6 +56,11 @@
 - Added the President's Flat north-side entrance stair and door, and the FCU seal on the Elementary Building.
 - OSM: not applied. The build environment could not retrieve OSM data; a `.osm` export of both campuses is needed to assess coverage.
 
+## 2026-12-28 (site photos)
+- Replaces the earlier level second-floor deck: the Masa covered walk is now at courtyard level (Y=1.55) under a vaulted green roof, with a WALK RIGHT arch and a tall sloping truss canopy to the Petit/Suman passage.
+- Added the driveway behind Masa, the three-table waiting shed behind block-letter FCU, Petit signs and ramp railing, the historical landmark and the blue College Canteen.
+- The curved descent now starts south of the covered walk.
+
 ## Next development cycle: OpenStreetMap integration
 
 **Status:** Planned — not yet implemented.
