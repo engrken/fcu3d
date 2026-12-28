@@ -70,6 +70,13 @@
 - Open court: grey/ochre volleyball court with blue posts, referee chair and floodlights; parked cars removed.
 - Masa/Brodbeck court faces: raised planter with college banners, zigzag stair, building names.
 
+## 2026-12-28 (stairs, driveway, fixes)
+- Brodbeck: single switchback stair (ground to third floor) replaces the overlapping flights.
+- Petit railing stops at the end of the building.
+- Suman frontage: removed the old booth and canopy blocking the historical landmark.
+- Perimeter wall runs straight into the College Canteen corner.
+- Driveway climbs from the Welcome, round behind Masa; stair goes down from it to the covered walk. Centennial's own base is unchanged.
+
 ## Next development cycle: OpenStreetMap integration
 
 **Status:** Planned — not yet implemented.
