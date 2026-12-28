@@ -77,6 +77,10 @@
 - Perimeter wall runs straight into the College Canteen corner.
 - Driveway climbs from the Welcome, round behind Masa; stair goes down from it to the covered walk. Centennial's own base is unchanged.
 
+## 2026-12-28 (Centennial on the hill)
+- Centennial, Robbins Hall and everything uphill behind them are raised 5 units, level with the top of the driveway.
+- Front stairway from the Welcome road up to Centennial's entrance. Keep these levels together (HILL constant).
+
 ## Next development cycle: OpenStreetMap integration
 
 **Status:** Planned — not yet implemented.
