@@ -50,6 +50,12 @@
 - Preserve the prior Suman frontage and Annex guardhouse/Annex building geometry.
 
 
+## 2026-12-28
+- Added the sloped stair from the driveway to the terrace, walks to the Mini Hospital and Guest House, and a sidewalk behind Centennial to Robbins.
+- Carried the covered walk down to the Welcome gate with the boundary wall beside it; the wall no longer crosses the existing walk.
+- Added the President's Flat north-side entrance stair and door, and the FCU seal on the Elementary Building.
+- OSM: not applied. The build environment could not retrieve OSM data; a `.osm` export of both campuses is needed to assess coverage.
+
 ## Next development cycle: OpenStreetMap integration
 
 **Status:** Planned — not yet implemented.
