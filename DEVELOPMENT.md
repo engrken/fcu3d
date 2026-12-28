@@ -81,6 +81,12 @@
 - Centennial, Robbins Hall and everything uphill behind them are raised 5 units, level with the top of the driveway.
 - Front stairway from the Welcome road up to Centennial's entrance. Keep these levels together (HILL constant).
 
+## 2026-12-28 (driveway photo)
+- Driveway climbs from the Welcome, then runs level with Centennial's ground floor.
+- Covered walk on its left (facing AVCC): raised to driveway level, blue railing, banner wall, blue-edged roof.
+- Palms and planters along Centennial's side.
+- Open: President's Flat, Guidance Office side and AVCC still sit at the old ground level.
+
 ## Next development cycle: OpenStreetMap integration
 
 **Status:** Planned — not yet implemented.

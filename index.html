@@ -117,8 +117,7 @@ area(40,85,300,250,'#a9abad',.05);
 area(195,305,260,350,'#3d4247',.2);area(198,308,243,347,'#a9a9a4',.3);area(202,311,239,344,'#c9a447',.34);[[202,311,239,312],[202,343,239,344],[202,311,203,344],[238,311,239,344],[202,327,239,328]].forEach(([a,b,c,d])=>area(a,b,c,d,'#f4f4f0',.4));box(21,1,.1,'#e8e8e8',px(220.5),2.3,pz(327.5));box(21,.12,.14,'#2f5fb3',px(220.5),2.85,pz(327.5));box(.28,3.2,.28,'#1e4fa8',px(201),1.6,pz(327.5));box(.28,3.2,.28,'#1e4fa8',px(240),1.6,pz(327.5));
 area(382,207,418,247,'#c9a26b',.2);
 area(510,0,540,600,'#5b5f66',-3.9);
-area(318,346,466,357,'#2f9e74',6);
-for(let x=325;x<466;x+=24)box(.6,6,.6,'#eee',px(x),3,pz(352));
+// Covered walk along the driveway is built with the hill, further down.
 [[343,88,381,97],[383,88,410,97],[433,88,466,97],[437,109,472,132]].forEach(([a,b,c,d])=>{box((c-a)*S,4,(d-b)*S,'#eee',px((a+c)/2),2,pz((b+d)/2));area(a,b,c,d,'#4f8f74',4.2)});
 
 function tree(x,z){box(.6,3,.6,'#7a5533',x,1.5,z);const c=new THREE.Mesh(new THREE.IcosahedronGeometry(2.4,0),mat('#3f8a45'));c.position.set(x,4.5,z);c.castShadow=true;scene.add(c)}
@@ -204,13 +203,13 @@ function mapSlopeRibbon(points,width,startHeight,endHeight,color){
     for(const x of[265,274,283])box(.18,H+3,.18,'#2fa796',px(x),(H+3)/2,pz(363.5));
     box(19*S,.1,.1,'#7fd0c4',px(264.5),H+1,pz(364))}
   // driveway climbing from the Welcome, past Centennial, round to the back of Masa: [x,z,height]
-  {const R=[[99,16.5,.45],[90,16.5,.55],[20,16.5,3.4],[14,15,3.7],[11.5,11,3.9],[11.5,-8,4.85],[9,-13.5,5],[px(249)-6,-13.5,5],[px(196),-13.5,1.65]],W=2.9;
+  {const R=[[99,16.5,.45],[92,16.5,1.9],[78,16.5,5],[20,16.5,5],[14,15,5],[11.5,11,5],[11.5,-8,5],[9,-13.5,5],[px(249)-6,-13.5,5],[px(196),-13.5,1.65]],W=2.9;
     const side=i=>{const a=R[Math.max(0,i-1)],b=R[Math.min(R.length-1,i+1)],dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz);return[-dz/L*W,dx/L*W]};
     const top=[],wall=[],quad=(o,a,b,c,d)=>o.push(...a,...b,...c,...a,...c,...d);
     for(let i=0;i<R.length-1;i++){const[x1,z1,y1]=R[i],[x2,z2,y2]=R[i+1],[a,b]=side(i),[c,d]=side(i+1);
       quad(top,[x1+a,y1,z1+b],[x2+c,y2,z2+d],[x2-c,y2,z2-d],[x1-a,y1,z1-b]);
       for(const k of[1,-1]){quad(wall,[x1+a*k,0,z1+b*k],[x2+c*k,0,z2+d*k],[x2+c*k,y2,z2+d*k],[x1+a*k,y1,z1+b*k]);
-        if(i===6&&k===-1){for(const[u,v]of[[x1,px(246)+1.8],[px(246)-1.8,x2]])box(u-v,.3,.3,'#cfc9b8',(u+v)/2,5.15,-13.5+W);continue}
+        if(i===7&&k===-1){for(const[u,v]of[[x1,px(246)+1.8],[px(246)-1.8,x2]])box(u-v,.3,.3,'#cfc9b8',(u+v)/2,5.15,-13.5+W);continue}
         const e=new THREE.Vector3(x1+a*k,y1+.15,z1+b*k),f=new THREE.Vector3(x2+c*k,y2+.15,z2+d*k),m=box(.3,.3,e.distanceTo(f),'#cfc9b8',0,0,0);m.position.copy(e).add(f).multiplyScalar(.5);m.lookAt(f)}}
     for(const[v,c]of[[top,'#77787c'],[wall,'#a39a89']]){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.computeVertexNormals();scene.add(new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:c,side:THREE.DoubleSide})))}}
   for(const x of[199,218,237,256,275])tree(px(x),pz(260));
@@ -590,6 +589,20 @@ const HILL=5;
   for(let i=0;i<n;i++){const h=HILL*(n-i)/n;box(15.4,h,run/n+.02,i%2?'#c9c2a8':'#e8e1cb',-4,h/2,z0+(i+.5)*run/n,g)}
   for(const x of[-11.6,-4,3.6]){const r=box(.16,.16,Math.hypot(run,HILL),'#1747d6',x,HILL/2+1.1,z0+run/2,g);r.rotation.x=Math.atan(HILL/run);
     for(let i=0;i<=4;i++)box(.14,1.1,.14,'#1747d6',x,HILL*(4-i)/4+.55,z0+i*run/4,g)}}
+// Covered walk on the left of the driveway, facing AVCC (from site photo): raised kerb, blue railing, banner wall, blue-edged roof
+{const P=[[99,.85,6.1],[92,2.3,6.1],[78,5.4,8.6],[21,5.4,8.6]],blue='#1747d6';
+  const span=(a,b,y1,y2,h,z,d,c)=>{const r=box(Math.hypot(a-b,y1-y2),h,d,c,(a+b)/2,(y1+y2)/2,z);r.rotation.z=Math.atan2(y1-y2,a-b);return r};
+  for(let i=1;i<P.length;i++){const[a,da,ra]=P[i-1],[b,db,rb]=P[i],n=Math.ceil((a-b)/3),L=(a-b)/n,at=(k,u,v)=>u+(v-u)*k/n;
+    for(let k=0;k<n;k++){const x0=a-k*L,x1=x0-L,y0=at(k,da,db),y1=at(k+1,da,db),x=(x0+x1)/2,y=(y0+y1)/2,roofY=(at(k,ra,rb)+at(k+1,ra,rb))/2;
+      box(L+.02,y,4.2,'#b9b2a0',x,y/2,21.5);
+      for(const h of[.55,1.05])span(x0,x1,y0+h,y1+h,.1,19.55,.1,blue);
+      box(.14,1.1,.14,blue,x0,y0+.55,19.55);
+      box(L+.02,1.9,.2,'#e8e4d8',x,y+1.25,23.5);box(L-.5,1.5,.1,['#d9622b','#b5302a','#e39a2e'][k%3],x,y+1.2,23.36);
+      span(x0,x1,at(k,ra,rb),at(k+1,ra,rb),.18,21.5,4.6,'#e8eef2');span(x0,x1,at(k,ra,rb)-.12,at(k+1,ra,rb)-.12,.45,19.2,.14,blue);
+      box(.2,roofY-y,.2,blue,x,(roofY+y)/2,23.3)}}
+  // palms and planters along Centennial's side of the driveway
+  for(let x=28;x<=82;x+=9){box(2.4,.7,1.4,'#cfc9b8',x,5.35,12.4);const bush=new THREE.Mesh(new THREE.IcosahedronGeometry(.8,0),mat('#3f8a45'));bush.position.set(x,6.2,12.4);scene.add(bush);
+    box(.3,7,.3,'#8d8577',x+3.5,8.5,12.4);for(let a=0;a<6;a++){const l=box(2.6,.08,.55,'#4f8a35',x+3.5+Math.cos(a)*1.1,12,12.4-Math.sin(a)*1.1);l.rotation.y=a;l.rotation.z=-.3*Math.cos(a)}}}
 const uphill=scene.children.length;
 // Uphill behind Centennial: mini hospital, guest house, small CR and Prayer Garden
 {const H=4.4,t=(x1,y1,x2,y2,h,y,c)=>box((x2-x1)*S,h,(y2-y1)*S,c,px((x1+x2)/2),y,pz((y1+y2)/2));
