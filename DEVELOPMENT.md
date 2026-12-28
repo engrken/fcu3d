@@ -95,6 +95,10 @@
 - Longer Emmanuel gate and canteen, hallway/stairs toward Goldenberg, waiting shed, car exit gate.
 - One wall style around the campus; CR moved; walled Prayer Garden with gate; Robbins stair moved.
 
+## 2026-12-28 (Centennial entrance photo)
+- Level forecourt with a yellow crossing, then a smooth incline to the Welcome gate.
+- Raised entrance platform, blue ramp on the right, hallway beside the doors, open side window.
+
 ## Next development cycle: OpenStreetMap integration
 
 **Status:** Planned — not yet implemented.

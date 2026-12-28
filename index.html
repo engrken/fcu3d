@@ -203,7 +203,7 @@ function mapSlopeRibbon(points,width,startHeight,endHeight,color){
     for(const x of[265,274,283])box(.18,H+3,.18,'#2fa796',px(x),(H+3)/2,pz(363.5));
     box(19*S,.1,.1,'#7fd0c4',px(264.5),H+1,pz(364))}
   // driveway climbing from the Welcome, past Centennial, round to the back of Masa: [x,z,height]
-  {const R=[[99,16.5,.45],[92,16.5,1.9],[78,16.5,5],[20,16.5,5],[14,15,5],[11.5,11,5],[11.5,-8,5],[9,-13.5,5],[px(249)-6,-13.5,5],[px(152),-13.5,1.6]],W=2.9;
+  {const R=[[103,12,4.98],[92,16.5,5],[78,16.5,5],[20,16.5,5],[14,15,5],[11.5,11,5],[11.5,-8,5],[9,-13.5,5],[px(249)-6,-13.5,5],[px(152),-13.5,1.6]],W=2.9;
     const side=i=>{const a=R[Math.max(0,i-1)],b=R[Math.min(R.length-1,i+1)],dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz);return[-dz/L*W,dx/L*W]};
     const top=[],wall=[],quad=(o,a,b,c,d)=>o.push(...a,...b,...c,...a,...c,...d);
     for(let i=0;i<R.length-1;i++){const[x1,z1,y1]=R[i],[x2,z2,y2]=R[i+1],[a,b]=side(i),[c,d]=side(i+1);
@@ -307,8 +307,13 @@ function centennial(p,w,d){const F=d/2,white='#f7f9ff',blue='#1747d6',glass='#26
       box(tw-4,.3,.6,blue,x,y-1.55,3.2,T);box(tw-4,.2,.3,blue,x,y-2.4,3.1,T)}
     const top=new THREE.Shape();arch(top,0,0,tw-4,1.3);const tm=new THREE.Mesh(new THREE.ShapeGeometry(top),mat(glass));tm.position.set(x,3.4+3*5.3+1.2,3.07);T.add(tm);
     box(tw+.6,.5,8.8,'#8c2f2a',x,th+.25,-1,T);roof(x,th+1.6,-1,6.8,T)}
-  // inclined ramp inside the porch, beside the stairway
-  {const r=box(2.6,.3,3.6,'#9aa0a6',.4,.6,7.4,E);r.rotation.x=.3;for(const u of[-1,1.8]){const rl=box(.12,.12,3.8,blue,u,1.6,7.4,E);rl.rotation.x=.3;for(const z of[6,7.4,8.8])box(.12,1,.12,blue,u,1.1-(z-7.4)*.3,z,E)}}
+  // raised entrance platform, ramp on the right, hallway beside the doors, open side window (from site photo)
+  box(gw-1,1,4.9,'#cfc9b8',gx,.5,3.75,E);box(gw-1,.95,.12,blue,gx,.48,6.22,E);
+  {const x1=gx+7.4,x0=gx+3.2,L=Math.hypot(x1-x0,1),a=-Math.atan(1/(x1-x0));
+    const r=box(L,.2,2,'#9aa0a6',(x0+x1)/2,.5,8.3,E);r.rotation.z=a;
+    for(const z of[7.35,9.25]){for(const h of[.75,1.35]){const rl=box(L,.1,.1,blue,(x0+x1)/2,.5+h,z,E);rl.rotation.z=a}for(let i=0;i<=3;i++)box(.1,1.3,.1,blue,x0+(x1-x0)*i/3,1-i/3+.65,z,E)}}
+  box(2.8,3.9,.16,'#0f1114',gx+5.2,2.95,1.42,E);box(3.1,.25,.3,blue,gx+5.2,5,1.45,E);sign('HALLWAY',2,.45,gx+5.2,4.55,1.56,E,'#ffffff','#1d3a6e');
+  box(2.4,1.7,.14,'#0f1114',gx-5,3,1.42,E);for(const k of[-1,1]){const pane=new THREE.Group();pane.position.set(gx-5+k*1.2,3,1.5);pane.rotation.y=k*1.1;E.add(pane);box(1.1,1.7,.06,'#8ea0b0',-k*.55,0,0,pane)}
 }
 function brodbeckLower(p,w,d){box(w,5.4,d,'#54c4c0',0,-2.7,0,p);const f=face(p,0,d/2),x=w/2-3;
   box(2.2,2.4,.2,'#20242a',x,-3.56,.1,f);sign('BRODBECK GROUND FLOOR',7,.8,x-1,-1.6,.25,f)}
@@ -596,12 +601,14 @@ gate(-246,-22,'FCU ANNEX CAMPUS');
 const HILL=5;
 {const sh=new THREE.Shape([[12.65,-91.3],[93,-91.3],[93,-22],[101,-22],[101,-9],[104.5,-4.05],[95.3,9.06],[91,13.6],[14.4,13.6],[14.4,-16.4],[-8,-16.4],[-8,-60],[12.65,-60]].map(([x,z])=>new THREE.Vector2(x,-z)));
   const m=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:HILL,bevelEnabled:false}),[mat('#cdc3a8'),mat('#a39a89')]);m.rotation.x=-Math.PI/2;m.receiveShadow=true;scene.add(m);
-  // paved incline (no steps) from the gate road up to Centennial's porch
+  // level forecourt with a pedestrian crossing in front of Centennial's entrance, then a smooth incline down to the gate
   const g=new THREE.Group();g.position.set(94.7,0,-6.05);g.rotation.y=Math.PI/2-.611;scene.add(g);
-  const w=new THREE.Shape([[9.2,0],[21,0],[21,.4],[9.2,HILL]].map(([z,y])=>new THREE.Vector2(z,y)));
-  const r=new THREE.Mesh(new THREE.ExtrudeGeometry(w,{depth:15.4,bevelEnabled:false}),mat('#8d8a84'));r.rotation.y=-Math.PI/2;r.position.x=3.7;g.add(r)}
+  box(15.4,HILL,5.8,'#77787c',-4,HILL/2,12.1,g);
+  for(let z=9.7;z<14.8;z+=.85)box(8,.05,.35,'#e3b93a',-4,HILL+.03,z,g);for(const x of[-8.1,.1])box(.25,.05,5.6,'#e3b93a',x,HILL+.04,12.1,g);
+  const w=new THREE.Shape([[15,-4],[32,-4],[32,-3.7],[15,HILL]].map(([z,y])=>new THREE.Vector2(z,y)));
+  const r=new THREE.Mesh(new THREE.ExtrudeGeometry(w,{depth:10,bevelEnabled:false}),mat('#77787c'));r.rotation.y=-Math.PI/2;r.position.x=1;g.add(r)}
 // Covered walk on the left of the driveway, facing AVCC (from site photo): raised kerb, blue railing, banner wall, blue-edged roof
-{const blue='#1747d6',P=[[122.8,-3.55],[78,5.4],[21,5.4]];
+{const blue='#1747d6',P=[[122.8,-3.55],[100,5.4],[21,5.4]];
   const beam=(a,b,h,d,c,z,dy)=>{const m=box(Math.hypot(b[0]-a[0],b[1]-a[1]),h,d,c,(a[0]+b[0])/2,(a[1]+b[1])/2+dy,z);m.rotation.z=Math.atan((b[1]-a[1])/(b[0]-a[0]));return m};
   const tri=[],q=(a,b,c,d)=>tri.push(...a,...b,...c,...a,...c,...d);
   for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],z0=19.4,z1=23.6;
