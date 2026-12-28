@@ -65,6 +65,11 @@
 - The covered walk again reaches Masa's second floor (Y=3.6), ramping up from the WALK RIGHT arch; added the MIS Office, VP Admin Office, the driveway stair and the second-floor walkway to Brodbeck and Roblee.
 - Added Petit's open-court side (University Enterprise Office, P.E. Room, University Chapel) and the gym's arched sides, painted court, stage, seal and hoops.
 
+## 2026-12-28 (structure photos)
+- Gym: gable metal roof (yellow gable ends) replaces the hip roof; court seal, sideline lettering, hanging lamps.
+- Open court: grey/ochre volleyball court with blue posts, referee chair and floodlights; parked cars removed.
+- Masa/Brodbeck court faces: raised planter with college banners, zigzag stair, building names.
+
 ## Next development cycle: OpenStreetMap integration
 
 **Status:** Planned — not yet implemented.
