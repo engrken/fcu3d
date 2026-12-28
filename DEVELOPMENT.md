@@ -87,6 +87,14 @@
 - Palms and planters along Centennial's side.
 - Open: President's Flat, Guidance Office side and AVCC still sit at the old ground level.
 
+## 2026-12-28 (corrections batch)
+- One smooth covered walk from the Welcome; no steps on it. Centennial's added front stair replaced by a paved incline.
+- Centennial: side hallway (ground to 3rd floor) on the driveway face; roof slab trimmed to the face.
+- President's Flat moved to the walk, 2nd floor level with it, stair at the back; CHTM extended; two flights down (Guidance Office, then the opening to the gym).
+- Flat ground beside the guest house stair; longer road slope behind Masa.
+- Longer Emmanuel gate and canteen, hallway/stairs toward Goldenberg, waiting shed, car exit gate.
+- One wall style around the campus; CR moved; walled Prayer Garden with gate; Robbins stair moved.
+
 ## Next development cycle: OpenStreetMap integration
 
 **Status:** Planned — not yet implemented.
