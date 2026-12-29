@@ -104,6 +104,11 @@
 - Roblee: two-floor hallway facing the gym, laboratory signs, link stair from the Brodbeck walkway; arches at the Roblee end of the gym.
 - Open: Brodbeck walkway (3.6) and Roblee second floor (0) are at different heights in the model.
 
+## 2026-12-29: waiting shed seen from Brodbeck
+- Rebuilt the shed, baluster rail, rock retaining wall, red planter, utility block, steps and west-end palms from site photos.
+- Removed the FCU letters, volleyball net, net posts, referee stand and floodlights. Court lines stay.
+- Added the Shed View button.
+
 ## Next development cycle: OpenStreetMap integration
 
 **Status:** Planned — not yet implemented.

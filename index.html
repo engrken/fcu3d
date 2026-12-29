@@ -25,6 +25,7 @@ header,#info{z-index:2}
 <button id="campus">Go to Annex</button>
 <button id="suman-front" title="Front-elevated view of Suman frontage">Suman Front</button>
 <button id="suman-top" title="Strict top-down view of Suman frontage">Suman Top-down</button>
+<button id="shed-view" title="From Brodbeck, facing the waiting shed and the covered walk">Shed View</button>
 <button id="campus-top" title="Strict top-down view of the west-side campus layout">Campus Top-down</button>
 <button id="campus-angle" title="Front-elevated view of the west-side campus layout">Campus Angled</button>
 <!-- Temporarily hidden for public viewing; retain the editor code for future internal use. -->
@@ -114,7 +115,7 @@ area(40,85,300,250,'#a9abad',.05);
 [[447,110,468,345],[318,325,468,340]].forEach(r=>area(...r,'#4b4f57',.15));
 // The former vehicular driveway and its connector apron have been removed.
 
-area(195,305,260,350,'#3d4247',.2);area(198,308,243,347,'#a9a9a4',.3);area(202,311,239,344,'#c9a447',.34);[[202,311,239,312],[202,343,239,344],[202,311,203,344],[238,311,239,344],[202,327,239,328]].forEach(([a,b,c,d])=>area(a,b,c,d,'#f4f4f0',.4));box(21,1,.1,'#e8e8e8',px(220.5),2.3,pz(327.5));box(21,.12,.14,'#2f5fb3',px(220.5),2.85,pz(327.5));box(.28,3.2,.28,'#1e4fa8',px(201),1.6,pz(327.5));box(.28,3.2,.28,'#1e4fa8',px(240),1.6,pz(327.5));
+area(195,305,260,350,'#3d4247',.2);area(198,308,243,347,'#a9a9a4',.3);area(202,311,239,344,'#c9a447',.34);[[202,311,239,312],[202,343,239,344],[202,311,203,344],[238,311,239,344],[202,327,239,328]].forEach(([a,b,c,d])=>area(a,b,c,d,'#f4f4f0',.4));
 area(382,207,418,247,'#c9a26b',.2);
 area(510,0,540,600,'#5b5f66',-3.9);
 // Covered walk along the driveway is built with the hill, further down.
@@ -187,7 +188,7 @@ function mapSlopeRibbon(points,width,startHeight,endHeight,color){
         for(let q=0;q<8;q++){beam(at(q/8,k,-.8),at((q+.5)/8,k,-.15),.07,'#2f8f80');beam(at((q+.5)/8,k,-.15),at((q+1)/8,k,-.8),.07,'#2f8f80')}
         for(const q of[0,1]){const t=at(q,k,-.8),base=1.5;box(.22,t[1]-base,.22,'#2fa796',t[0],(t[1]+base)/2,t[2])}}}}
   // balustrades; the north one leaves a gap for the stair
-  for(const[y,a,b]of[[291.6,189,249],[283.4,189,243]]){
+  for(const[y,a,b]of[[291.6,189,210],[283.4,189,243]]){
     for(let x=a;x<=b;x+=1.6)box(.16,.8,.16,'#7fd0c4',px(x),hw(x)+.45,pz(y));
     for(let x=a;x<b;x+=6){const x2=Math.min(x+6,b),h1=hw(x),h2=hw(x2),r=box(Math.hypot((x2-x)*S,h2-h1),.16,.3,'#7fd0c4',px((x+x2)/2),(h1+h2)/2+.9,pz(y));r.rotation.z=Math.atan2(h2-h1,(x2-x)*S)}}
   // stair from the driveway down to the covered walk in front of the MIS Office
@@ -214,13 +215,38 @@ function mapSlopeRibbon(points,width,startHeight,endHeight,color){
     for(const[v,c]of[[top,'#77787c'],[wall,'#a39a89']]){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.computeVertexNormals();scene.add(new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:c,side:THREE.DoubleSide})))}}
   for(const x of[199,218,237,256])tree(px(x),pz(260));
 }
-// Waiting shed with three tables, behind the FCU letters at open-court level
-{const x1=212,x2=258,y=296.2,w=(x2-x1)*S,g=new THREE.Group();g.position.set(px((x1+x2)/2),0,pz(y));scene.add(g);
-  box(w,.2,4.2,'#b9b2a0',0,.1,0,g);
-  for(let i=0;i<=4;i++)for(const z of[-1.7,1.7])box(.2,2.4,.2,'#2f8f80',-w/2+.2+i*(w-.4)/4,1.3,z,g);
-  const r=new THREE.Mesh(new THREE.CylinderGeometry(2.4,2.4,w+.6,20,1,true,0,Math.PI),new THREE.MeshLambertMaterial({color:'#2f6b4f',side:THREE.DoubleSide}));r.rotation.z=Math.PI/2;r.scale.x=.3;r.position.y=2.45;g.add(r);
-  box(w+.6,.28,.12,'#7fd0c4',0,2.4,2.4,g);
-  for(const u of[-w/3,0,w/3]){box(3,.16,1.2,'#8a6440',u,1.05,0,g);box(.18,.9,.18,'#55504a',u,.6,0,g);for(const v of[-1,1])box(3,.14,.4,'#6b5138',u,.68,v,g)}
+// Waiting shed, balustrade wall, rock wall and utility block under the covered walk (from site photos)
+{const teal='#8fd0bd',frame='#2f7d68',pale='#cfe9e2',Zw=pz(291.6);
+  const slabX=(a,b,h,y,z,d,c,par)=>box((b-a)*S,h,d,c,px((a+b)/2),y,z,par);
+  // wall holding up the covered walk, with the white baluster rail on top
+  slabX(212,234,3.6,1.8,Zw+.15,.3,teal);slabX(212,234,.18,3.65,Zw+.2,.5,pale);
+  const prof=[[.13,0],[.13,.08],[.07,.14],[.15,.34],[.06,.62],[.1,.72],[.1,.8]].map(([r,y])=>new THREE.Vector2(r,y)),lg=new THREE.LatheGeometry(prof,8),lm=mat('#d5ece8');
+  for(let x=px(212)+.3;x<px(234);x+=.48){const m=new THREE.Mesh(lg,lm);m.position.set(x,3.74,Zw+.2);scene.add(m)}
+  for(const x of[212,219.5,227,234])box(.34,1.05,.34,'#d5ece8',px(x),4.25,Zw+.2);
+  slabX(212,234,.14,4.6,Zw+.2,.34,pale);
+  // shed: flat corrugated roof sloping up to the back, braced steel posts, benches and tables
+  {const w=(235-212)*S,X=px(223.5),g=new THREE.Group();g.position.set(X,0,-2.1);scene.add(g);
+    box(w,.2,4.4,'#b9b2a0',0,.1,0,g);
+    const roof=new THREE.Group();roof.position.set(0,4.05,.1);roof.rotation.x=.08;g.add(roof);
+    box(w+.6,.1,4.6,'#4b6f66',0,0,0,roof);for(let x=-w/2;x<=w/2;x+=.45)box(.08,.06,4.6,'#6d938a',x,.08,0,roof);
+    box(w+.6,.42,.14,pale,0,-.12,2.33,roof);
+    for(let i=0;i<=3;i++){const x=-w/2+.25+i*(w-.5)/3;box(.16,3.9,.16,frame,x,2.05,-1.7,g);box(.16,3.75,.16,frame,x,1.95,.9,g);
+      const br=box(.12,1.7,.12,frame,x,3.35,1.5,g);br.rotation.x=.75;box(.1,.14,3.9,frame,x,3.8,-.2,g)}
+    box(w,.55,.5,pale,0,.45,-1.9,g);
+    for(const u of[-w/3,0,w/3]){box(2.4,.18,1,pale,u,1,0,g);box(.45,.8,.45,pale,u,.6,0,g);for(const v of[-.85,.85]){box(2.4,.16,.4,pale,u,.62,v,g);box(.3,.4,.3,pale,u,.36,v,g)}}}
+  // reddish rock retaining wall with the red planter and tree above
+  {slabX(234,240,3.6,1.8,Zw+.25,.5,'#7d5547');
+    for(let i=0;i<22;i++){const r=new THREE.Mesh(new THREE.DodecahedronGeometry(.55,0),mat(['#8a5a4a','#73483c','#96705c'][i%3]));r.position.set(px(234.6)+(i%5)*.62+(i%2)*.15,.4+Math.floor(i/5)*.72,Zw+.45);r.scale.set(1,.8,.4);scene.add(r)}
+    slabX(235,240,.75,3.98,Zw+.55,.7,'#a63a2c');
+    box(.28,4,.28,'#8a7a66',px(235.6),5.3,Zw+.9);const c=new THREE.Mesh(new THREE.IcosahedronGeometry(1.5,0),mat('#3f8a45'));c.position.set(px(235.6),7.9,Zw+.9);scene.add(c)}
+  // low teal utility block with three dark green doors, then steps going up
+  {const z=Zw+1.25;slabX(240,252,2.7,1.35,z,2.2,teal);slabX(239.7,252.3,.18,2.79,z,2.45,pale);
+    for(const x of[242.5,246,249.5])box(1.15,1.7,.08,'#1f5c48',px(x),.95,z+1.13);
+    for(let k=0;k<7;k++){const h=2.8*(k+1)/7;box(.48,h,1.3,'#c4d8d2',px(252)+.24+k*.48,h/2,Zw+1.7)}}
+  // palms and the teal wall beside the sloping path at the west end
+  for(const[x,z,h]of[[209.5,-3.6,5.2],[206,-3.2,6],[201,-3.8,4.8],[195,-3.4,5.6]]){box(.22,h,.22,'#6b6350',px(x),h/2,z);
+    for(let k=0;k<7;k++){const f=new THREE.Group();f.position.set(px(x),h,z);f.rotation.y=k*Math.PI*2/7;scene.add(f);const l=box(.45,.06,2.1,k%2?'#4f8a35':'#3f7d3a',0,-.25,1,f);l.rotation.x=.45}}
+  for(let x=155;x<212;x+=3){const h=x+1.5<=155?1.55:1.55+(x+1.5-155)/57*2.05;slabX(x,x+3,h,h/2,Zw+.15,.14,teal)}
 }
 // Smooth pedestrian descent begins at the former car-exit location and reaches the FCU Covered Gym.
 mapSlopeRibbon([[156,302],[182,305],[198,316],[212,336],[224,353]],7.8,1.55,LOW,'#8d897e');
@@ -524,13 +550,6 @@ gate(-246,-22,'FCU ANNEX CAMPUS');
     rail.rotation.x=-Math.atan2(rise,run);
   }
 }
-// Main campus volleyball court: FCU marker, flagpole and parked cars
-{const g=new THREE.Group();g.position.set(px(249),1.38,pz(317));g.rotation.y=-Math.PI/2;scene.add(g);const L=(x,y,w,h)=>{box(w+.24,h+.24,.4,'#eef6f8',x,y,-.06,g);box(w,h,.5,'#2a9be0',x,y,.05,g)};
-  L(-3.9,1.6,.8,3);L(-3,2.7,1.2,.8);L(-3.15,1.65,.9,.6);
-  L(-1,1.6,.8,3);L(.1,2.7,1.6,.8);L(.1,.5,1.6,.8);
-  L(2.2,1.6,.8,3);L(4,1.6,.8,3);L(3.1,.5,1.2,.8);
-  [[-.5,-.5],[.5,-.5],[-.5,.5],[.5,.5]].forEach(([a,b])=>box(.12,2.4,.12,'#eeeeee',px(197)+a,1.2,pz(327.5)+b));box(1.3,.18,1.3,'#eeeeee',px(197),2.4,pz(327.5));box(.08,1.8,.08,'#999999',px(197),3.4,pz(327.5));box(1.9,.14,1.9,'#2e8b7a',px(197),4.35,pz(327.5));
-  [[198,309],[198,346],[243,346]].forEach(([x,y])=>{box(.22,7,.22,'#8d9296',px(x),3.5,pz(y));box(1.1,.35,.5,'#f3f1d8',px(x),7.1,pz(y))})}
 // Removed the extra elevated corridor behind Masa at the user's request.
 // Roxas Avenue gate, square to the angled entrance road
 {const gx=124,gz=14.4;
@@ -708,7 +727,7 @@ for(const y of[322,338]){box(2.6,.8,2.6,'#4fd0bc',px(166),.4,pz(y));tree(px(166)
   // palms along the open-court edge
   for(let x=164;x<=240;x+=17){if(Math.abs(x-224)<10)continue;const X=px(x),Z=pz(350.5);box(.35,8,.35,'#8d8577',X,4,Z);for(let a=0;a<6;a++){const l=box(2.6,.08,.55,'#5f9a3f',X+Math.cos(a)*1.1,8,Z-Math.sin(a)*1.1);l.rotation.y=a;l.rotation.z=-.3*Math.cos(a)}}
 }
-// Masa and Brodbeck court faces (from site photos): planter with the FCU letters, solid switchback stair, names
+// Masa and Brodbeck court faces (from site photos): planter, solid switchback stair, names
 {const X=px(249),z0=pz(303),z1=pz(330);
   box(2.2,1.2,z1-z0,'#57cdb0',X,.6,(z0+z1)/2);box(2.4,.18,z1-z0,'#dcd8cc',X,1.29,(z0+z1)/2);
   for(let y=304;y<=329;y+=3.6){const b=new THREE.Mesh(new THREE.IcosahedronGeometry(.55,0),mat(y%2?'#4f8a35':'#3f7d3a'));b.position.set(X+.6,1.75,pz(y));scene.add(b)}
@@ -943,6 +962,7 @@ function focusCampusAngle(){
 }
 $('#campus').onclick=()=>{info.style.display='none';show(!annexView)};
 $('#suman-front').onclick=focusSumanFront;
+$('#shed-view').onclick=()=>{if(annexView)show(false);fly=null;info.style.display='none';ctl.enabled=true;cam.up.set(0,1,0);cam.position.set(-12,3.4,19);ctl.target.set(-27,2.6,-4);ctl.update()};
 $('#suman-top').onclick=focusSumanTop;
 $('#campus-top').onclick=focusCampusTop;
 $('#campus-angle').onclick=focusCampusAngle;
