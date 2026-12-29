@@ -114,6 +114,12 @@
 - Centennial's walls now close both ends of the side hallway.
 - Turned the Emmanuel gate shed lengthwise, east-west, with the car exit gate beside it.
 
+## 2026-12-29: stairways and slopes from annotated screenshots
+- Goldenberg's south wing is now an open two-level stairway (left and right flights to a landing, then up to the 2nd floor).
+- President's Flat: entrance door in the covered walk wall, landing, stair down the east face. Removed the back stair.
+- Raised the Welcome frontage to ground level and lengthened the incline to Centennial's forecourt.
+- Petit side of the gym: removed the stair and two planters, added a plain slope down to the gym.
+
 ## Next development cycle: OpenStreetMap integration
 
 **Status:** Planned — not yet implemented.

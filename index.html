@@ -98,7 +98,7 @@ const mat=c=>new THREE.MeshLambertMaterial({color:c,emissive:/^#(ffffff|f7f9ff)$
 function box(w,h,d,c,x,y,z,parent=scene){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c));m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;parent.add(m);return m}
 box(66,1,320,'#86ad66',137,-4.6,0);box(.8,4.5,320,'#b8b2a4',104,-2.35,0);
 function area(x1,y1,x2,y2,c,h=.1){box((x2-x1)*S,.2,(y2-y1)*S,c,px((x1+x2)/2),h,pz((y1+y2)/2))}
-const LOW=-4.76,HOLES=[[310,344,356,480],[279,358,310,372],[279,356,289,359],[156,353,281,443],[182,443,281,470],[89,470,188,511],[150,320,163,353]];
+const LOW=-4.76,HOLES=[[310,344,356,480],[279,358,310,372],[279,356,289,359],[156,353,281,443],[182,443,281,470],[89,470,188,511],[157,320,170,353]];
 {const inside=(x,y)=>HOLES.some(h=>x>h[0]&&x<h[2]&&y>h[1]&&y<h[3]);
   const cut=(a,b,i)=>[...new Set([a,b,...HOLES.flatMap(h=>[h[i],h[i+2]]).filter(v=>v>a&&v<b)])].sort((p,q)=>p-q);
   const fill=(x1,y1,x2,y2,h,y,c)=>{const xs=cut(x1,x2,0),ys=cut(y1,y2,1);for(let i=1;i<xs.length;i++)for(let j=1;j<ys.length;j++)
@@ -249,7 +249,10 @@ function mapSlopeRibbon(points,width,startHeight,endHeight,color){
   for(let x=155;x<212;x+=3){const h=x+1.5<=155?1.55:1.55+(x+1.5-155)/57*2.05;slabX(x,x+3,h,h/2,Zw+.15,.14,teal)}
 }
 // Smooth pedestrian descent begins at the former car-exit location and reaches the FCU Covered Gym.
-mapSlopeRibbon([[156,302],[182,305],[198,316],[212,336],[224,353]],7.8,1.55,LOW,'#8d897e');
+mapSlopeRibbon([[152,300],[161,308],[163.5,320]],6.8,1.55,.06,'#8d897e');
+{const x0=px(157.2),x1=px(169.8),a=pz(320),b=pz(353),q=new THREE.BufferGeometry();
+  q.setAttribute('position',new THREE.Float32BufferAttribute([x0,.06,a,x0,LOW,b,x1,LOW,b,x0,.06,a,x1,LOW,b,x1,.06,a],3));q.computeVertexNormals();
+  scene.add(new THREE.Mesh(q,new THREE.MeshLambertMaterial({color:'#8d897e',side:THREE.DoubleSide})))}
 // Roadside parking pads, shed and their short access spur are intentionally removed.
 for(let x=330;x<420;x+=14)tree(px(x),pz(130));
 [[135,405],[135,430],[370,372],[420,372],[440,390],[455,405]].forEach(([x,y])=>tree(px(x),pz(y)));
@@ -554,25 +557,23 @@ gate(-246,-22,'FCU ANNEX CAMPUS');
 // Removed the extra elevated corridor behind Masa at the user's request.
 // Roxas Avenue gate, square to the angled entrance road
 {const gx=124,gz=14.4;
-  {const t=box(Math.hypot(18,4),.3,10,'#77787c',113,-1.7,gz);t.rotation.z=-Math.atan(4/18);
-   for(const v of[-5.2,5.2]){const r=box(Math.hypot(18,4),.9,.4,'#b8b2a4',113,-1.4,gz+v);r.rotation.z=t.rotation.z}
-   box(5,.3,10,'#77787c',124.3,-3.75,gz)}
+  box(5,.3,10,'#77787c',124.3,.25,gz);
   {const ax0=101.5,az0=-1.4,bx=99,bz=gz;const r=new THREE.Group();r.position.set((ax0+bx)/2,0,(az0+bz)/2);r.rotation.y=Math.atan2(bx-ax0,bz-az0);scene.add(r);box(9,.26,Math.hypot(bx-ax0,bz-az0)+3,'#77787c',0,.3,0,r)}
   box(8,.27,10,'#77787c',100,.3,gz);
-  const g=new THREE.Group();g.position.set(gx,-4,gz);g.rotation.y=Math.PI/2;scene.add(g);
+  const g=new THREE.Group();g.position.set(gx,0,gz);g.rotation.y=Math.PI/2;scene.add(g);
   box(11.6,1.8,.4,'#55504a',0,9.4,0,g);sign('WELCOME',8,1.5,0,9.4,.25,g,'#55504a','#ffffff');sign('FILAMER CHRISTIAN UNIVERSITY',11,1.1,0,7.9,.25,g,'#ffffff','#2a2320');
   for(const u of[-6.2,6.2]){box(1.1,10.6,1.1,'#9fdcd2',u,5.3,0,g);const l=new THREE.Mesh(new THREE.SphereGeometry(.7,12,8),mat('#f7f9ff'));l.position.set(u,11.3,0);g.add(l);box(3,2.6,.25,'#3b6f73',u+Math.sign(u)*2,1.3,0,g)}
   // Avenue Guard House beside the Welcome entrance.
-  {const x=113,z=gz-7.4,y=-2,guard=new THREE.Group();guard.position.set(x,0,z);scene.add(guard);
+  {const x=118,z=gz-8.6,y=.3,guard=new THREE.Group();guard.position.set(x,0,z);scene.add(guard);
     box(4,y+4,4,'#8d897e',0,(y-4)/2,0,guard);
     box(4,3.6,4,'#9fdcd2',0,y+1.8,0,guard);
     box(1.2,2.2,.1,'#20242a',0,y+1.1,2.05,guard);
     const r=new THREE.Mesh(new THREE.ConeGeometry(3.6,1.6,4),mat('#a8433a'));r.rotation.y=Math.PI/4;r.position.set(0,y+4.4,0);guard.add(r);
     sign('AVENUE GUARD HOUSE',3.8,.42,0,y+3.05,2.08,guard,'#ffffff','#164b60');
   }
-  for(let x=127.8;x<142.5;x+=2.1)box(1.1,.1,9,'#f2f2f2',x,-3.72,gz+14)}
+  for(let x=127.8;x<142.5;x+=2.1)box(1.1,.1,9,'#f2f2f2',x,.4,gz+14)}
 // Welcome-side overpass, rotated 180 degrees and moved beside the Avenue Guard House.
-{const g=new THREE.Group();g.position.set(124,0,-2);g.rotation.y=Math.PI;scene.add(g);
+{const g=new THREE.Group();g.position.set(124,3.7,-2);g.rotation.y=Math.PI;scene.add(g);
   box(5,.5,8,'#e8b82a',0,1,0,g);
   for(const a of[-2,2])for(const b of[-3.5,3.5])box(.4,8,.4,'#e8b82a',a,0,b,g);
   box(6,.5,9,'#9aa0a6',0,4.2,0,g);
@@ -594,9 +595,6 @@ gate(-246,-22,'FCU ANNEX CAMPUS');
   for(let k=0;k<12;k++)step(311,374-k-1,317.5,374-k,G-(k+1)*(G-J)/12,k%2?'#2f6fe0':'#5b93f0');
   rail(317.2,374,362,G,J);
   step(311,344,324,362,J,'#5b93f0');step(317.5,362,324,374,J,'#5b93f0');step(311,374,324,418,J,'#5b93f0');
-  // President's Flat stair, at the back: Guidance landing up to the 2nd floor door
-  for(let k=0;k<14;k++)step(326+k,394,327+k,401,G+(k+1)*(T-G)/14,k%2?'#c9c2a8':'#e8e1cb');
-  slab(336,393,341,394.5,.25,T-.1,'#e8e1cb');slab(336,392.8,340,393.2,2.3,T+1.15,'#20242a');
   // 7 steps down to the west, then flat to the gym entrance
   for(let k=0;k<7;k++)step(310-(k+1)*2,359,311-k*2,371,J-(k+1)*.28,k%2?'#2f6fe0':'#5b93f0');
   slab(279,359,296,371,.15,LOW-.07,'#5b93f0');
@@ -623,10 +621,18 @@ const HILL=5;
   const g=new THREE.Group();g.position.set(94.7,0,-6.05);g.rotation.y=Math.PI/2-.611;scene.add(g);
   box(15.4,HILL,5.8,'#77787c',-4,HILL/2,12.1,g);
   for(let z=9.7;z<14.8;z+=.85)box(8,.05,.35,'#e3b93a',-4,HILL+.03,z,g);for(const x of[-8.1,.1])box(.25,.05,5.6,'#e3b93a',x,HILL+.04,12.1,g);
-  const w=new THREE.Shape([[15,-4],[32,-4],[32,-3.7],[15,HILL]].map(([z,y])=>new THREE.Vector2(z,y)));
+  const w=new THREE.Shape([[15,-.2],[34,-.2],[34,.3],[15,HILL]].map(([z,y])=>new THREE.Vector2(z,y)));
   const r=new THREE.Mesh(new THREE.ExtrudeGeometry(w,{depth:10,bevelEnabled:false}),mat('#77787c'));r.rotation.y=-Math.PI/2;r.position.x=1;g.add(r)}
+// President's Flat entrance: door in the covered walk wall, landing, then the stair down the flat's east face
+{const x=35.4,T=5.4,base=LOW-.2,n=28,z0=27,z1=49.5;
+  box(2.6,T-base,3.5,'#d5d1c6',x,(T+base)/2,25.25);
+  for(let k=0;k<n;k++){const top=T-(k+1)*(T-base)/(n+1),d=(z1-z0)/n;box(2.5,top-base,d,k%2?'#c9c2a8':'#e8e1cb',x,(top+base)/2,z0+d*(k+.5))}
+  const a=new THREE.Vector3(36.6,T+1,z0),b=new THREE.Vector3(36.6,base+1.4,z1),m=box(.14,.14,a.distanceTo(b),'#1747d6',0,0,0);m.position.copy(a).add(b).multiplyScalar(.5);m.lookAt(b);
+  box(2,2.4,.12,'#20242a',x,T+1.2,23.36);box(2.3,.18,.2,'#1747d6',x,T+2.48,23.34);
+  box(.12,2.3,1.6,'#20242a',34.16,T+1.15,25.4);
+  sign("PRESIDENT'S FLAT ENTRANCE",4.6,.5,x,T+2.95,23.28,scene,'#f4f4ee','#1f4d38').rotation.y=Math.PI}
 // Covered walk on the left of the driveway, facing AVCC (from site photo): raised kerb, blue railing, banner wall, blue-edged roof
-{const blue='#1747d6',P=[[122.8,-3.55],[100,5.4],[21,5.4]];
+{const blue='#1747d6',P=[[122.8,.45],[100,5.4],[21,5.4]];
   const beam=(a,b,h,d,c,z,dy)=>{const m=box(Math.hypot(b[0]-a[0],b[1]-a[1]),h,d,c,(a[0]+b[0])/2,(a[1]+b[1])/2+dy,z);m.rotation.z=Math.atan((b[1]-a[1])/(b[0]-a[0]));return m};
   const tri=[],q=(a,b,c,d)=>tri.push(...a,...b,...c,...a,...c,...d);
   for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],z0=19.4,z1=23.6;
@@ -692,10 +698,6 @@ scene.children.slice(uphill).forEach(o=>o.position.y+=HILL);
   box(4.6,3.4,2.6,'#f0d98c',-L/2-1.6,1.7,1.2,g);box(5,.2,3.2,'#2f6b4f',-L/2-1.6,3.5,1.3,g);
   box(1.6,2.5,.15,'#15181c',-L/2-.4,1.3,2.55,g);sign('WELCOME',1.5,.4,-L/2-.4,2.8,2.6,g,'#15181c','#ffffff');box(1.4,1.4,.12,'#8ea0b0',-L/2-2.6,1.8,2.55,g);
 }
-box(13*S,-LOW,28*S,'#b9b2a0',px(156.5),LOW/2,pz(331));
-for(let k=0;k<9;k++){const h=-LOW*(9-k)/9;box(13*S,h,8*S/9,k%2?'#c9c2a8':'#e8e1cb',px(156.5),LOW+h/2,pz(345+(k+.5)*8/9))}
-{const r=box(.14,.14,Math.hypot(8*S,LOW),'#1f7a5a',px(162.7),LOW/2+1.1,pz(349));r.rotation.x=Math.atan2(-LOW,8*S)}
-for(const y of[322,338]){box(2.6,.8,2.6,'#4fd0bc',px(166),.4,pz(y));tree(px(166),pz(y))}
 // FCU Covered Gym: arched sides, painted court, stage with seal at the west end
 {const X1=px(156),X2=px(279),Z1=pz(353),Z2=pz(441),W=X2-X1,D=Z2-Z1,Y=LOW,cx=(X1+X2)/2,cz=(Z1+Z2)/2,teal='#57cdb0';
   const arches=(z,color)=>{const n=5,bw=W/n,sh=new THREE.Shape();sh.moveTo(0,5.2);sh.lineTo(W,5.2);sh.lineTo(W,10.8);sh.lineTo(0,10.8);sh.lineTo(0,5.2);
@@ -764,6 +766,16 @@ for(const y of[322,338]){box(2.6,.8,2.6,'#4fd0bc',px(166),.4,pz(y));tree(px(166)
   o.add(new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:.25,bevelEnabled:false}),mat('#e8e4cc')));
   for(let i=0;i<=n;i++)box(.55,10.8,.55,'#4fae80',i*bw,5.4,.12,o)}
 
+// Goldenberg's two-level stairway: flights from left and right up to a flat landing, then one flight to the 2nd floor
+{const x0=px(96),x1=px(110),x2=px(118),za=pz(411),zb=pz(421),zm=(za+zb)/2,xm=(x1+x2)/2,n=9,cols=['#e8e1cb','#c9c2a8'];
+  box(x2-x1,1.8,zb-za,'#d8d2c2',xm,.9,zm);
+  for(const[from,to]of[[pz(399),za],[pz(433),zb]])for(let k=0;k<n;k++){const h=1.8*(k+1)/n,d=(to-from)/n;box(x2-x1,h,Math.abs(d),cols[k%2],xm,h/2,from+d*(k+.5))}
+  for(let k=0;k<12;k++){const h=1.8+1.8*(k+1)/12,w=(x1-x0)/12;box(w,h,zb-za,cols[k%2],x1-w*(k+.5),h/2,zm)}
+  box(.15,2.3,2.2,'#20242a',x0+.1,4.75,zm);
+  const rail=(a,b)=>{const u=new THREE.Vector3(...a),v=new THREE.Vector3(...b),m=box(.14,.14,u.distanceTo(v),'#1747d6',0,0,0);m.position.copy(u).add(v).multiplyScalar(.5);m.lookAt(v);for(const q of[u,v])box(.12,1,.12,'#1747d6',q.x,q.y-.5,q.z)};
+  for(const z of[za,zb])rail([x1,2.8,z],[x0,4.6,z]);
+  rail([x2,2.8,za],[x2,2.8,zb]);rail([x2,1,pz(399)],[x2,2.8,za]);rail([x2,1,pz(433)],[x2,2.8,zb]);
+}
 // South-west side: raised Suman and Petit, slopes, stairs, bridges, canteen and perimeter wall
 {const slab=(x1,y1,x2,y2,h,y,c)=>box((x2-x1)*S,h,(y2-y1)*S,c,px((x1+x2)/2),y,pz((y1+y2)/2));
   const ramp=(x1,y1,x2,y2,ha,hb,c)=>{const q=new THREE.BufferGeometry(),a=[px(x1),ha[0],pz(y1)],b=[px(x2),ha[1],pz(y1)],d=[px(x2),hb[1],pz(y2)],e=[px(x1),hb[0],pz(y2)];
@@ -809,7 +821,8 @@ B.forEach((b,i)=>{
     g.rotation.y=Math.PI/4;g.position.x=px(330);g.position.z=pz(192);
   }
   g.userData.i=i;
-  rects.forEach(([cx,cz,w,d,t])=>{
+  rects.forEach(([cx,cz,w,d,t],ri)=>{
+    if(n==='Goldenberg Building'&&ri===2)return;   // open stairway, built below
     const part=new THREE.Group();part.position.set(cx,0,cz);part.rotation.y=t*Math.PI/180;g.add(part);
     if(n==='FCU Covered Gym'){box(w,.2,d,'#c9a27c',0,0,0,part);for(let u=-w/2+.5;u<=w/2;u+=(w-1)/8)for(const v of[-d/2+.5,d/2-.5])box(.6,h,.6,'#8f969e',u,h/2,v,part);
       for(const u of[-w/2+.5,w/2-.5])for(const v of[-d/4,0,d/4])box(.6,h,.6,'#8f969e',u,h/2,v,part)}
