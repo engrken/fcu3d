@@ -124,6 +124,10 @@
 - The three-door utility block now runs north-south beside the steps, doors facing the shed.
 - Removed the OPEN COURT sign, which showed as a black bar from behind.
 
+## 2026-12-29: President's Flat is three floors
+- Ground: Guidance Office, door facing the AVCC entrance. Middle: nursing classroom, own door level with the covered walk. Top: President's Flat, outside stair up from the covered walk.
+- First flight of the stair to Guidance is now open treads so the door shows; AVCC raised three steps.
+
 ## Next development cycle: OpenStreetMap integration
 
 **Status:** Planned — not yet implemented.
