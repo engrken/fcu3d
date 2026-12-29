@@ -135,6 +135,11 @@
 - Flight 1: walk down to a landing at the Guidance Office door (on the flat's west face). Flight 2: on down toward the CHTM Laboratory.
 - At the bottom, to the right (west): stair up to Roblee Hall 2F and, beside it, stair down to the gym. Roblee's lower floor now starts past that passage.
 
+### 2026-12-29: Welcome apron, Centennial outer wall, shed stair
+- Filled the wedge between the Welcome incline, hill and covered walk with a flat apron and one slope.
+- Moved Centennial's arched window wall out to the hallway's outer edge; the hallway is now inside.
+- Extended the utility block stair up to a landing on the Masa covered walk.
+
 ## Next development cycle: OpenStreetMap integration
 
 **Status:** Planned — not yet implemented.
