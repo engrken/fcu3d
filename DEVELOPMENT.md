@@ -120,6 +120,10 @@
 - Raised the Welcome frontage to ground level and lengthened the incline to Centennial's forecourt.
 - Petit side of the gym: removed the stair and two planters, added a plain slope down to the gym.
 
+## 2026-12-29: door block beside the shed
+- The three-door utility block now runs north-south beside the steps, doors facing the shed.
+- Removed the OPEN COURT sign, which showed as a black bar from behind.
+
 ## Next development cycle: OpenStreetMap integration
 
 **Status:** Planned — not yet implemented.
