@@ -128,6 +128,9 @@
 - Ground: Guidance Office, door facing the AVCC entrance. Middle: nursing classroom, own door level with the covered walk. Top: President's Flat, outside stair up from the covered walk.
 - First flight of the stair to Guidance is now open treads so the door shows; AVCC raised three steps.
 
+## 2026-12-29: stair beside the door block
+- Moved the block's stair from behind it to its south side, rising east. Shortened the block to make room.
+
 ## Next development cycle: OpenStreetMap integration
 
 **Status:** Planned — not yet implemented.
