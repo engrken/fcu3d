@@ -131,6 +131,10 @@
 ## 2026-12-29: stair beside the door block
 - Moved the block's stair from behind it to its south side, rising east. Shortened the block to make room.
 
+## 2026-12-29: two flights from the covered walk to CHTM
+- Flight 1: walk down to a landing at the Guidance Office door (on the flat's west face). Flight 2: on down toward the CHTM Laboratory.
+- At the bottom, to the right (west): stair up to Roblee Hall 2F and, beside it, stair down to the gym. Roblee's lower floor now starts past that passage.
+
 ## Next development cycle: OpenStreetMap integration
 
 **Status:** Planned — not yet implemented.
