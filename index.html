@@ -302,6 +302,7 @@ function centennial(p,w,d){const F=d/2,white='#f7f9ff',blue='#1747d6',glass='#26
   {const L=x1-x0,cx=(x0+x1)/2,z=F+2.75;
     for(let k=0;k<3;k++){const y=k*fh;box(L,k?.28:.12,3.1,'#d9d2bd',cx,y+(k?0:.06),z,p);
       if(k){box(L,.14,.14,blue,cx,y+1.2,z+1.5,p);box(L,.1,.1,blue,cx,y+.65,z+1.5,p);for(let x=x0;x<=x1;x+=1.2)box(.1,1.1,.1,white,x,y+.7,z+1.5,p)}}
+    for(const x of[x0,x1])box(.45,h,3.5,white,x,h/2,z,p);
     box(L+.6,.3,3.6,blue,cx,h,z,p);for(let i=0;i<=n;i++)box(.35,h,.35,white,x0+bw*i,h/2,z+1.45,p)}
   // entrance end, facing the gate (x: left to right as seen from the gate)
   const E=new THREE.Group();E.position.set(w/2+3,0,0);E.rotation.y=Math.PI/2-.611;p.add(E);
@@ -794,20 +795,6 @@ for(const y of[322,338]){box(2.6,.8,2.6,'#4fd0bc',px(166),.4,pz(y));tree(px(166)
   const low=LOW+3.6;for(let k=0;k<8;k++){const t=-(k+1)*(-low)/8;slab(180,469+k*2,186,471+k*2,.3,t-.15,k%2?'#c9c2a8':'#e8e1cb')}
   for(const x of[180,185.6])for(let k=0;k<8;k++)slab(x,469+k*2,x+.4,471+k*2,.9,-(k+1)*(-low)/8+.45,'#1747d6');
   // College Canteen is rebuilt beside Suman and attached to its group below.
-  // Perimeter wall: retain the existing campus boundary, but carry the Goldenberg/canteen-side run directly to the Emmanuel gate.
-  // Continuous Goldenberg-to-Canteen boundary: behind Goldenberg, along the outer
-  // (west) side of Suman, then terminating at the outside corner of the College Canteen.
-  // It deliberately does not run through Suman or behind the Emmanuel Gate.
-  const RUNS=[
-    [[466,359],[358,359],[358,482],[283,482],[283,512],[87,512],[87,449],[42,449],[42,270.4],[61.6,270.4]],
-    [[116.4,270.4],[125,270.4],[125,125],[470,125],[470,260]]];
-  for(const W of RUNS)for(let i=1;i<W.length;i++){
-    const[a,b]=W[i-1],[c,d]=W[i],x1=px(a),z1=pz(b),x2=px(c),z2=pz(d),dx=x2-x1,dz=z2-z1,L=Math.hypot(dx,dz);
-    if(L<.01)continue;
-    const angle=Math.atan2(dx,dz),mx=(x1+x2)/2,mz=(z1+z2)/2,count=Math.max(1,Math.round(L/6)),sp=L/count;
-    for(const[w,h,y,col]of[[.5,3,1.7,'#e4dfd0'],[.72,.45,.22,'#2f6b4f'],[.7,.26,3.33,'#2f6b4f']]){const m=box(w,h,L,col,mx,y,mz);m.rotation.y=angle}
-    for(let j=0;j<=count;j++){const x=x1+dx/L*j*sp,z=z1+dz/L*j*sp;box(.8,3.7,.8,'#d5d0c1',x,1.85,z);box(.95,.22,.95,'#2f6b4f',x,3.8,z)}
-  }
   // Masa Building has no exterior staircase; its raised hall connects through the CN corridor.
 }
 const groups=[],tags=[];
@@ -909,15 +896,15 @@ B.forEach((b,i)=>{
   sign('COLLEGE CANTEEN',8.6,.85,0,0,0,canteenPlaque,'#ffffff','#b5432f');
 }
 
-// Waiting shed (seats, no tables) beside the Emmanuel gate, opposite the canteen; then the car exit gate
-{const x=-100.4,za=-16,zb=-6,zc=(za+zb)/2,len=zb-za;
-  box(2.8,.2,len,'#b9b2a0',x,.1,zc);for(const u of[-1.2,1.2])for(let z=za+.3;z<=zb;z+=(len-.6)/3)box(.18,3,.18,'#2f8f80',x+u,1.5,z);
-  box(3.2,.25,len+.5,'#2f6b4f',x,3.1,zc);box(.14,.5,len-1,'#7fd0c4',x+1.2,1.35,zc);box(.8,.16,len-1,'#8a6440',x+.75,.75,zc);
-  for(let z=za+1;z<zb;z+=2.6)box(.12,.6,.6,'#55504a',x+.75,.4,z);
-  for(const px_ of[-98.4,-89.6]){box(.9,4.2,.9,'#d5d0c1',px_,2.1,za);box(1.1,.25,1.1,'#2f6b4f',px_,4.3,za)}
-  for(let u=-97.6;u<=-90.4;u+=.55)box(.12,2.4,.12,'#2f3a34',u,1.4,za);
-  for(const y of[.5,2.5])box(7.9,.14,.14,'#2f3a34',-94,y,za);box(.2,2.6,.2,'#2f3a34',-94,1.4,za);
-  sign('CAR EXIT',3.6,.7,-94,3.3,za-.1,scene,'#ffffff','#14532d').rotation.y=Math.PI}
+// Waiting shed (seats, no tables) beside the Emmanuel gate, lying lengthwise; then the car exit gate
+{const xa=-102,xb=-92,xc=(xa+xb)/2,len=xb-xa,z=-14.6,ga=-91,gb=-82,gc=(ga+gb)/2,gz=-16;
+  box(len,.2,2.8,'#b9b2a0',xc,.1,z);for(const v of[-1.2,1.2])for(let x=xa+.3;x<=xb;x+=(len-.6)/3)box(.18,3,.18,'#2f8f80',x,1.5,z+v);
+  box(len+.5,.25,3.2,'#2f6b4f',xc,3.1,z);box(len-1,.5,.14,'#7fd0c4',xc,1.35,z-1.2);box(len-1,.16,.8,'#8a6440',xc,.75,z-.75);
+  for(let x=xa+1;x<xb;x+=2.6)box(.6,.6,.12,'#55504a',x,.4,z-.75);
+  for(const x of[ga,gb]){box(.9,4.2,.9,'#d5d0c1',x,2.1,gz);box(1.1,.25,1.1,'#2f6b4f',x,4.3,gz)}
+  for(let u=ga+.8;u<=gb-.8;u+=.55)box(.12,2.4,.12,'#2f3a34',u,1.4,gz);
+  for(const y of[.5,2.5])box(len-2.1,.14,.14,'#2f3a34',gc,y,gz);box(.2,2.6,.2,'#2f3a34',gc,1.4,gz);
+  sign('CAR EXIT',3.6,.7,gc,3.3,gz-.1,scene,'#ffffff','#14532d').rotation.y=Math.PI}
 let current=null,arranging=false,fly=null;
 const info=document.querySelector('#info'),body=document.querySelector('#body');
 function pick(i){

@@ -109,6 +109,11 @@
 - Removed the FCU letters, volleyball net, net posts, referee stand and floodlights. Court lines stay.
 - Added the Shed View button.
 
+## 2026-12-29: walls and Emmanuel gate shed
+- Removed all campus perimeter walls (user request).
+- Centennial's walls now close both ends of the side hallway.
+- Turned the Emmanuel gate shed lengthwise, east-west, with the car exit gate beside it.
+
 ## Next development cycle: OpenStreetMap integration
 
 **Status:** Planned — not yet implemented.
