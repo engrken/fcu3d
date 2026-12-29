@@ -215,6 +215,18 @@ function mapSlopeRibbon(points,width,startHeight,endHeight,color){
     for(const[v,c]of[[top,'#77787c'],[wall,'#a39a89']]){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.computeVertexNormals();scene.add(new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:c,side:THREE.DoubleSide})))}}
   for(const x of[199,218,237,256])tree(px(x),pz(260));
 }
+// Driveway carried on from behind Masa: one branch out through the car exit, one down to the open court
+{const road=(R,W)=>{const side=i=>{const a=R[Math.max(0,i-1)],b=R[Math.min(R.length-1,i+1)],dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz);return[-dz/L*W,dx/L*W]};
+    const top=[],wall=[],quad=(o,a,b,c,d)=>o.push(...a,...b,...c,...a,...c,...d);
+    for(let i=0;i<R.length-1;i++){const[x1,z1,y1]=R[i],[x2,z2,y2]=R[i+1],[a,b]=side(i),[c,d]=side(i+1);
+      quad(top,[x1+a,y1,z1+b],[x2+c,y2,z2+d],[x2-c,y2,z2-d],[x1-a,y1,z1-b]);
+      for(const k of[1,-1])quad(wall,[x1+a*k,0,z1+b*k],[x2+c*k,0,z2+d*k],[x2+c*k,y2,z2+d*k],[x1+a*k,y1,z1+b*k])}
+    for(const[v,c]of[[top,'#77787c'],[wall,'#a39a89']]){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.computeVertexNormals();
+      const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:c,side:THREE.DoubleSide}));m.receiveShadow=true;scene.add(m)}};
+  const S0=[px(152),-13.5,1.62];
+  road([S0,[-74,-13.5,1.62],[-82,-13.5,.3],[-85,-14.5,.25],[-86.4,-17,.22],[-86.5,-22,.22]],2.6);
+  road([S0,[-73.5,-13,1.63],[-75.5,-10.5,1.63],[-76,-7,1.68],[-75,-3,1.78],[-71.5,-.3,1.8],[-61,2.2,1.15],[-50,4,.24],[-45,4.5,.24]],2.4);
+}
 // Waiting shed, balustrade wall, rock wall and utility block under the covered walk (from site photos)
 {const teal='#8fd0bd',frame='#2f7d68',pale='#cfe9e2',Zw=pz(291.6);
   const slabX=(a,b,h,y,z,d,c,par)=>box((b-a)*S,h,d,c,px((a+b)/2),y,z,par);
@@ -687,6 +699,12 @@ const uphill=scene.children.length;
   for(let k=0;k<n;k++){const h=top*(k+1)/n;t(287+k,244,288+k,256,h,h/2,k%2?'#c9c2a8':'#e8e1cb')}
   for(const y of[244.3,255.7]){const L=16*S,r=box(Math.hypot(L,top),.14,.14,'#8c9299',px(295),top/2+1.1,pz(y));r.rotation.z=Math.atan(top/L);
     for(let k=1;k<=16;k+=5)box(.12,1.1,.12,'#8c9299',px(286.5+k),top*k/n+.55,pz(y))}
+  // smooth slope beside the stair, on the driveway side, with a landing onto the terrace
+  {const x0=px(287),x1=px(303),za=pz(256),zb=pz(264),sh=new THREE.Shape([[x0,0],[x1,0],[x1,top]].map(([x,y])=>new THREE.Vector2(x,y)));
+    const m=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:zb-za,bevelEnabled:false}),mat('#a9a9a2'));m.position.z=za;m.receiveShadow=true;scene.add(m);
+    t(303,256,310,264,top,top/2,'#a9a9a2');
+    const L=Math.hypot(x1-x0,top),r=box(L,.14,.14,'#8c9299',(x0+x1)/2,top/2+1.05,zb-.15);r.rotation.z=Math.atan(top/(x1-x0));
+    for(let k=0;k<=4;k++)box(.12,1.05,.12,'#8c9299',x0+(x1-x0)*k/4,top*k/4+.52,zb-.15)}
   const walk=(...r)=>t(...r,.14,top+.07,'#d5d1c6');
   walk(303,250,406,256);walk(400,215,406,250);walk(305,190,311,250);walk(311,190,318,196);walk(351,248,357,250);
   for(let x=306;x<=406;x+=8)box(.14,1,.14,'#8c9299',px(x),top+.5,pz(255.7));

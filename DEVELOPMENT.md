@@ -140,6 +140,10 @@
 - Moved Centennial's arched window wall out to the hallway's outer edge; the hallway is now inside.
 - Extended the utility block stair up to a landing on the Masa covered walk.
 
+### 2026-12-29: Guest house slope, driveway extension
+- Added a smooth slope with rail beside the guest house stair, on the driveway side.
+- Extended the driveway from behind Masa: one branch through the car exit, one down to the open court.
+
 ## Next development cycle: OpenStreetMap integration
 
 **Status:** Planned — not yet implemented.
