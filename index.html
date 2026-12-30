@@ -17,6 +17,10 @@ button[aria-pressed=true]{background:#16307a;color:#fff}
 #close{float:right;box-shadow:none;padding:0 6px}
 .tag{position:fixed;transform:translate(-50%,-100%);font-size:11px;font-weight:600;background:#16307ae0;color:#fff;padding:2px 7px;border-radius:8px;white-space:nowrap;cursor:pointer;z-index:0}
 header,#info{z-index:2}
+#osm{position:fixed;inset:0;z-index:5;display:none;flex-direction:column;background:#e8eef2}
+#osm.open{display:flex}#osm iframe{flex:1;border:0;width:100%}
+#osm div{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 10px;padding-bottom:calc(8px + env(safe-area-inset-bottom));font-size:12px}
+#osm a{color:#16307a}
 #out{width:100%;height:90px;box-sizing:border-box;font:11px monospace}
 </style></head><body>
 <header>
@@ -28,12 +32,23 @@ header,#info{z-index:2}
 <button id="shed-view" title="From Brodbeck, facing the waiting shed and the covered walk">Shed View</button>
 <button id="campus-top" title="Strict top-down view of the west-side campus layout">Campus Top-down</button>
 <button id="campus-angle" title="Front-elevated view of the west-side campus layout">Campus Angled</button>
+<button id="real-map" title="OpenStreetMap view of the campus area">Real Map</button>
 <!-- Temporarily hidden for public viewing; retain the editor code for future internal use. -->
 <button id="arrange" aria-pressed="false" hidden>Arrange</button>
 <button id="turn" hidden>Rotate 15°</button>
 <button id="copy" hidden>Copy layout</button>
 </header>
 <div id="info" class="card"><button id="close" aria-label="Close">✕</button><div id="body"></div></div>
+<div id="osm" role="dialog" aria-label="OpenStreetMap">
+<iframe title="OpenStreetMap around Filamer Christian University"></iframe>
+<div><span>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · <a href="https://www.openstreetmap.org/?mlat=11.5755&amp;mlon=122.7521#map=18/11.5755/122.7521" target="_blank" rel="noopener">Open larger map</a></span><button id="osm-close">Back to 3D</button></div>
+</div>
+<script>
+// OpenStreetMap's own embed: free, no key, loaded only when opened. Pin is an approximate campus position.
+{const panel=document.getElementById('osm'),frame=panel.querySelector('iframe'),lat=11.5755,lon=122.7521;
+document.getElementById('real-map').onclick=()=>{if(!frame.src)frame.src=`https://www.openstreetmap.org/export/embed.html?bbox=${lon-.0022},${lat-.0016},${lon+.0022},${lat+.0016}&layer=mapnik&marker=${lat},${lon}`;panel.classList.add('open')};
+document.getElementById('osm-close').onclick=()=>panel.classList.remove('open')}
+</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';

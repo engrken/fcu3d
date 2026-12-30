@@ -144,9 +144,12 @@
 - Added a smooth slope with rail beside the guest house stair, on the driveway side.
 - Extended the driveway from behind Masa: one branch through the car exit, one down to the open court.
 
+### 2026-12-30: Real Map button
+- Added an OpenStreetMap embed panel with attribution. Pin is 11.5755, 122.7521 (from a Wikipedia mirror; confirm on the map).
+
 ## Next development cycle: OpenStreetMap integration
 
-**Status:** Planned — not yet implemented.
+**Status:** Step 1 done: "Real Map" button showing the OpenStreetMap embed (loaded in the visitor's browser). Aligning OSM geometry with the 3D models is still to do.
 
 ### Goal
 Integrate OpenStreetMap (OSM) geographic data into FCU Explore 3D to improve the real-world positioning and layout of the Filamer Christian University campus, while retaining the existing custom Three.js campus scene and hand-built architectural models.
